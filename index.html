@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عبور من الثانوية إلى الجامعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging guide for a 17-year-old — confident, never preachy
+   IDEA: a suspension bridge from school bank to university bank; every section is a stop on the crossing
+   PICTURE: illustrated bridge at dawn with a student who walks across as you scroll
+   COLOUR and TYPE: program sky-blue dominant, deep harbour navy support, association gold accent; Alexandria + IBM Plex Sans Arabic
+   LAYOUT: full-width bands alternating white / navy / sky; tools (calculators, live counter) sit inside their stop */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06192a);--ink:light-dark(#0c2f47,#e6f2fa);--soft:light-dark(#4a6577,#9fb9cb);--sky:#1d93d2;--sky2:light-dark(#e8f5fc,#0c2c44);--navy:light-dark(#0c3a57,#0a2a40);--gold:#c08a2e;--card:light-dark(#fff,#0b2337);--line:light-dark(#d4e8f4,#1c4260)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}p{margin:0 0 .8em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.lead{font-size:18px;color:var(--soft);max-width:68ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tag{display:inline-block;font:700 13px Alexandria,sans-serif;color:var(--sky);background:var(--sky2);padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.dark{background:var(--navy);color:#e9f4fb}.dark .lead{color:#b5d3e6}.dark .card{background:#ffffff0f;border-color:#ffffff22;color:#e9f4fb}.dark .tag{background:#ffffff1a;color:#8fd0f2}
+input,select,button{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:var(--sky);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:light-dark(#ffffffeb,#06192aeb);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.brand{font:800 20px Alexandria,sans-serif;color:var(--sky);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;flex:1}.top nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:8px 11px;border-radius:99px}.top nav a:hover,.top nav a.on{background:var(--sky2);color:var(--sky)}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--sky));margin-inline-start:auto}
+@media(max-width:600px){.top .in{flex-wrap:wrap;gap:4px}.top nav{flex-basis:100%}}
+</style>
+<header class="top">
+ <div class="in"><a class="brand" href="#home">عبور</a>
+ <nav class="scroll" id="nav">
+  <a href="#about">عن البرنامج</a><a href="#why">اختيار التخصص</a><a href="#triangle">مثلث الاختيار</a><a href="#weighted">النسبة الموزونة</a><a href="#compare">المدرسة والجامعة</a><a href="#wishes">ترتيب الرغبات</a><a href="#rules">الأنظمة</a><a href="#skills">المهارات</a><a href="#gpa">المعدل</a><a href="#advisor">المرشد</a><a href="#mistakes">الأخطاء الشائعة</a><a href="#balance">المسؤولية</a><a href="#numbers">لغة الأرقام</a>
+ </nav></div>
+ <div class="prog"><i id="bar"></i></div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;--sp:clamp(300px,38vw,520px);background:radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 28% 42%,#fff7,transparent),radial-gradient(1.4px 1.4px at 64% 12%,#fffa,transparent),radial-gradient(1px 1px at 82% 34%,#fff8,transparent),radial-gradient(1.2px 1.2px at 90% 8%,#fff9,transparent),radial-gradient(1px 1px at 46% 28%,#fff6,transparent),radial-gradient(1px 1px at 6% 52%,#fff6,transparent),linear-gradient(180deg,#031628,#0a2f4d calc(100% - var(--sp)))}
+.hero .scene{position:absolute;inset:auto 0 0 0;width:100%;height:var(--sp)}
+.hero .in{position:relative;z-index:1;padding:clamp(44px,7vw,88px) max(5vw,16px) 0;text-align:center;margin:0 auto}
+.hero .spacer{height:calc(var(--sp)*.86)}
+@media(max-width:600px){.hero{--sp:320px}}
+.kick{display:inline-flex;gap:8px;align-items:center;font:500 14px "IBM Plex Sans Arabic";color:#bfe6fa;border:1px solid #ffffff33;background:#ffffff12;padding:6px 16px;border-radius:99px;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(76px,13vw,156px);margin:10px 0 0;line-height:1.05;background:linear-gradient(180deg,#fff 30%,#9fdcfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font:700 clamp(22px,3.4vw,38px) Alexandria,sans-serif;color:#f6c77a;margin:6px 0 14px}
+.hero .lead{color:#cfe4f1;margin-inline:auto}.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px 0 10px}
+.hero .btn.o{color:#fff}
+</style>
+<section class="hero" id="home">
+ <svg class="scene" viewBox="0 400 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031628"/><stop offset=".45" stop-color="#0a3150"/><stop offset=".68" stop-color="#1d5f86"/><stop offset=".78" stop-color="#e7a95c"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".35" stop-color="#f6b75c" stop-opacity=".75"/><stop offset="1" stop-color="#f6b75c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a6e"/><stop offset="1" stop-color="#031628"/></linearGradient>
+  <linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d3a5a"/><stop offset=".5" stop-color="#1b5f88"/><stop offset="1" stop-color="#07243a"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="bl"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="wc"><rect y="712" width="1440" height="188"/></clipPath>
+ </defs>
+ <rect width="1440" height="900" fill="url(#sk)"/>
+ <g fill="#fff"><circle cx="663" cy="495" r="1" opacity="0.9"/><circle cx="1333" cy="34" r="0.8" opacity="0.35"/><circle cx="748" cy="308" r="0.8" opacity="0.5"/><circle cx="76" cy="54" r="1.6" opacity="0.9"/><circle cx="143" cy="133" r="0.8" opacity="0.9"/><circle cx="121" cy="433" r="0.8" opacity="0.5"/><circle cx="1291" cy="331" r="0.8" opacity="0.9"/><circle cx="101" cy="509" r="1" opacity="0.35"/><circle cx="1140" cy="449" r="1" opacity="0.7"/><circle cx="858" cy="83" r="0.8" opacity="0.7"/><circle cx="1147" cy="427" r="1" opacity="0.35"/><circle cx="1191" cy="302" r="1" opacity="0.7"/><circle cx="199" cy="290" r="0.8" opacity="0.35"/><circle cx="1267" cy="115" r="1.6" opacity="0.9"/><circle cx="643" cy="248" r="1.6" opacity="0.7"/><circle cx="613" cy="137" r="1" opacity="0.5"/><circle cx="167" cy="304" r="1.2" opacity="0.9"/><circle cx="703" cy="383" r="1.6" opacity="0.7"/><circle cx="1247" cy="511" r="0.8" opacity="0.35"/><circle cx="1048" cy="224" r="1" opacity="0.7"/><circle cx="311" cy="487" r="1.6" opacity="0.9"/><circle cx="80" cy="502" r="0.8" opacity="0.7"/><circle cx="696" cy="365" r="1.2" opacity="0.9"/><circle cx="1187" cy="418" r="1.6" opacity="0.35"/><circle cx="191" cy="493" r="1.2" opacity="0.9"/><circle cx="1427" cy="350" r="0.8" opacity="0.35"/><circle cx="1436" cy="168" r="1.6" opacity="0.7"/><circle cx="790" cy="464" r="1.2" opacity="0.35"/><circle cx="945" cy="191" r="1" opacity="0.35"/><circle cx="1011" cy="40" r="1" opacity="0.7"/><circle cx="264" cy="388" r="1" opacity="0.9"/><circle cx="800" cy="479" r="1.6" opacity="0.35"/><circle cx="340" cy="239" r="1.6" opacity="0.7"/><circle cx="280" cy="429" r="1.6" opacity="0.7"/><circle cx="850" cy="515" r="1.2" opacity="0.9"/><circle cx="472" cy="87" r="0.8" opacity="0.5"/><circle cx="309" cy="128" r="1" opacity="0.35"/><circle cx="993" cy="435" r="1" opacity="0.7"/><circle cx="577" cy="12" r="1" opacity="0.9"/><circle cx="1094" cy="199" r="1.2" opacity="0.5"/><circle cx="1414" cy="449" r="0.8" opacity="0.9"/><circle cx="1393" cy="418" r="1.6" opacity="0.9"/><circle cx="817" cy="211" r="0.8" opacity="0.9"/><circle cx="1299" cy="215" r="0.8" opacity="0.5"/><circle cx="137" cy="514" r="1" opacity="0.9"/><circle cx="332" cy="66" r="1.2" opacity="0.35"/><circle cx="209" cy="10" r="1" opacity="0.35"/><circle cx="744" cy="324" r="0.8" opacity="0.35"/><circle cx="425" cy="324" r="1.6" opacity="0.5"/><circle cx="1299" cy="139" r="1.2" opacity="0.7"/><circle cx="971" cy="72" r="0.8" opacity="0.9"/><circle cx="954" cy="255" r="1.6" opacity="0.7"/><circle cx="175" cy="83" r="0.8" opacity="0.7"/><circle cx="542" cy="255" r="1" opacity="0.35"/><circle cx="420" cy="496" r="1.2" opacity="0.5"/><circle cx="1413" cy="288" r="0.8" opacity="0.7"/><circle cx="1316" cy="452" r="0.8" opacity="0.7"/><circle cx="1061" cy="197" r="1" opacity="0.7"/><circle cx="456" cy="282" r="1.2" opacity="0.5"/><circle cx="1255" cy="425" r="1" opacity="0.5"/><circle cx="820" cy="388" r="1" opacity="0.5"/><circle cx="1060" cy="262" r="1.2" opacity="0.35"/><circle cx="57" cy="414" r="1.2" opacity="0.9"/><circle cx="530" cy="109" r="1.2" opacity="0.9"/><circle cx="715" cy="498" r="1.2" opacity="0.35"/><circle cx="451" cy="62" r="1" opacity="0.9"/><circle cx="402" cy="182" r="1" opacity="0.9"/><circle cx="1278" cy="514" r="0.8" opacity="0.9"/><circle cx="1337" cy="186" r="0.8" opacity="0.35"/><circle cx="795" cy="410" r="1" opacity="0.9"/><circle cx="365" cy="232" r="1.2" opacity="0.35"/><circle cx="810" cy="247" r="1.6" opacity="0.35"/><circle cx="325" cy="97" r="1" opacity="0.35"/><circle cx="309" cy="312" r="1.6" opacity="0.5"/><circle cx="1252" cy="433" r="1.6" opacity="0.7"/><circle cx="319" cy="290" r="1" opacity="0.35"/><circle cx="29" cy="419" r="0.8" opacity="0.5"/><circle cx="888" cy="515" r="1" opacity="0.5"/><circle cx="57" cy="138" r="1" opacity="0.7"/><circle cx="1026" cy="133" r="1.2" opacity="0.7"/><circle cx="1114" cy="224" r="1" opacity="0.35"/><circle cx="724" cy="469" r="1.6" opacity="0.9"/><circle cx="1027" cy="76" r="1" opacity="0.35"/><circle cx="901" cy="407" r="1" opacity="0.35"/><circle cx="306" cy="98" r="1" opacity="0.9"/><circle cx="1267" cy="381" r="0.8" opacity="0.35"/><circle cx="667" cy="359" r="1.6" opacity="0.35"/><circle cx="1147" cy="39" r="1" opacity="0.5"/><circle cx="567" cy="31" r="0.8" opacity="0.9"/><circle cx="1150" cy="24" r="0.8" opacity="0.9"/></g>
+ <ellipse cx="720" cy="702" rx="520" ry="210" fill="url(#sun)"/>
+ <path d="M300 702c120-40 260-60 420-60s300 20 420 60Z" fill="#164e72" opacity=".6"/>
+ <rect y="702" width="1440" height="198" fill="url(#wt)"/>
+ <g clip-path="url(#wc)" opacity=".28" filter="url(#bl)"><use href="#br" transform="translate(0 1414) scale(1 -1)"/></g>
+ <ellipse cx="720" cy="716" rx="300" ry="10" fill="#ffd894" opacity=".35"/>
+ <g stroke="#ffffff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"><path d="M560 760h90M760 776h60M640 800h110M420 820h70M900 812h80M700 846h120"/></g>
+ <path d="M0 700H300L340 900H0Z" fill="#06192a"/><path d="M1440 700H1150L1110 900H1440Z" fill="#06192a"/>
+ <g fill="#082338">
+ <rect x="40" y="590" width="200" height="110"/><rect x="70" y="560" width="140" height="32"/>
+ <path d="M90 560a50 50 0 0 1 100 0Z"/><rect x="137" y="486" width="6" height="26"/><circle cx="140" cy="484" r="5" fill="#f2b55a"/>
+ <rect x="0" y="620" width="44" height="80"/><rect x="236" y="610" width="40" height="90"/><rect x="66" y="600" width="10" height="100" fill="#0e3150"/><rect x="96" y="600" width="10" height="100" fill="#0e3150"/><rect x="126" y="600" width="10" height="100" fill="#0e3150"/><rect x="156" y="600" width="10" height="100" fill="#0e3150"/><rect x="186" y="600" width="10" height="100" fill="#0e3150"/><rect x="216" y="600" width="10" height="100" fill="#0e3150"/>
+ </g><g><rect x="4" y="632" width="7" height="9" fill="#f6c77a"/><rect x="17" y="632" width="7" height="9" fill="#1b4b6c"/><rect x="30" y="632" width="7" height="9" fill="#1b4b6c"/><rect x="4" y="648" width="7" height="9" fill="#f6c77a"/><rect x="17" y="648" width="7" height="9" fill="#f6c77a"/><rect x="30" y="648" width="7" height="9" fill="#f6c77a"/><rect x="4" y="664" width="7" height="9" fill="#1b4b6c"/><rect x="17" y="664" width="7" height="9" fill="#f6c77a"/><rect x="30" y="664" width="7" height="9" fill="#f6c77a"/><rect x="4" y="680" width="7" height="9" fill="#f6c77a"/><rect x="17" y="680" width="7" height="9" fill="#1b4b6c"/><rect x="30" y="680" width="7" height="9" fill="#1b4b6c"/><rect x="242" y="624" width="8" height="9" fill="#1b4b6c"/><rect x="258" y="624" width="8" height="9" fill="#1b4b6c"/><rect x="242" y="641" width="8" height="9" fill="#f6c77a"/><rect x="258" y="641" width="8" height="9" fill="#f6c77a"/><rect x="242" y="658" width="8" height="9" fill="#f6c77a"/><rect x="258" y="658" width="8" height="9" fill="#f6c77a"/><rect x="242" y="675" width="8" height="9" fill="#f6c77a"/><rect x="258" y="675" width="8" height="9" fill="#1b4b6c"/></g><g fill="#082338">
+ <rect x="1196" y="600" width="210" height="100"/><rect x="1196" y="592" width="210" height="10" fill="#0e3150"/>
+ <rect x="1404" y="630" width="36" height="70"/><rect x="1160" y="640" width="40" height="60"/>
+ <path d="M1300 592V530" stroke="#082338" stroke-width="3"/></g><path d="M1302 532h30l-8 9 8 9h-30Z" fill="#2f9e64"/>
+ <g><rect x="1212" y="614" width="12" height="10" fill="#f6c77a"/><rect x="1236" y="614" width="12" height="10" fill="#f6c77a"/><rect x="1260" y="614" width="12" height="10" fill="#f6c77a"/><rect x="1284" y="614" width="12" height="10" fill="#f6c77a"/><rect x="1308" y="614" width="12" height="10" fill="#1b4b6c"/><rect x="1332" y="614" width="12" height="10" fill="#1b4b6c"/><rect x="1356" y="614" width="12" height="10" fill="#1b4b6c"/><rect x="1380" y="614" width="12" height="10" fill="#f6c77a"/><rect x="1212" y="634" width="12" height="10" fill="#f6c77a"/><rect x="1236" y="634" width="12" height="10" fill="#f6c77a"/><rect x="1260" y="634" width="12" height="10" fill="#f6c77a"/><rect x="1284" y="634" width="12" height="10" fill="#1b4b6c"/><rect x="1308" y="634" width="12" height="10" fill="#f6c77a"/><rect x="1332" y="634" width="12" height="10" fill="#1b4b6c"/><rect x="1356" y="634" width="12" height="10" fill="#f6c77a"/><rect x="1380" y="634" width="12" height="10" fill="#1b4b6c"/><rect x="1212" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1236" y="654" width="12" height="10" fill="#1b4b6c"/><rect x="1260" y="654" width="12" height="10" fill="#1b4b6c"/><rect x="1284" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1308" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1332" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1356" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1380" y="654" width="12" height="10" fill="#f6c77a"/><rect x="1212" y="674" width="12" height="10" fill="#f6c77a"/><rect x="1236" y="674" width="12" height="10" fill="#f6c77a"/><rect x="1260" y="674" width="12" height="10" fill="#1b4b6c"/><rect x="1284" y="674" width="12" height="10" fill="#f6c77a"/><rect x="1308" y="674" width="12" height="10" fill="#f6c77a"/><rect x="1332" y="674" width="12" height="10" fill="#f6c77a"/><rect x="1356" y="674" width="12" height="10" fill="#1b4b6c"/><rect x="1380" y="674" width="12" height="10" fill="#f6c77a"/></g><rect x="1290" y="668" width="22" height="32" fill="#f6c77a" opacity=".85"/>
+ <g id="br">
+ <g stroke="#8fd0f2" stroke-width="1.3" opacity=".7"><path d="M516 470.8V700 M532 499.3V700 M548 525.5V700 M564 549.4V700 M580 570.9V700 M596 590.1V700 M612 607.0V700 M628 621.5V700 M644 633.7V700 M660 643.6V700 M676 651.2V700 M692 656.4V700 M708 659.3V700 M724 659.9V700 M740 658.2V700 M756 654.1V700 M772 647.7V700 M788 639.0V700 M804 627.9V700 M820 614.5V700 M836 598.8V700 M852 580.8V700 M868 560.4V700 M884 537.7V700 M900 512.7V700 M916 485.4V700 M932 455.7V700 M186 695.7V700 M202 690.5V700 M218 684.6V700 M234 677.7V700 M250 670.0V700 M266 661.5V700 M282 652.1V700 M298 641.9V700 M314 630.8V700 M330 618.9V700 M346 606.1V700 M362 592.5V700 M378 578.1V700 M394 562.8V700 M410 546.6V700 M426 529.6V700 M442 511.8V700 M458 493.1V700 M474 473.5V700 M490 453.2V700 M956 460.9V700 M972 481.0V700 M988 500.2V700 M1004 518.6V700 M1020 536.1V700 M1036 552.8V700 M1052 568.6V700 M1068 583.6V700 M1084 597.7V700 M1100 611.0V700 M1116 623.5V700 M1132 635.1V700 M1148 645.8V700 M1164 655.7V700 M1180 664.8V700 M1196 673.0V700 M1212 680.4V700 M1228 686.9V700 M1244 692.6V700 M1260 697.4V700"/></g>
+ <path d="M170 700Q335 660 500 440Q720 880 940 440Q1105 660 1270 700" fill="none" stroke="#bfe6fa" stroke-width="4"/>
+ <g fill="url(#tw)"><rect x="487" y="426" width="26" height="300" rx="3"/><rect x="927" y="426" width="26" height="300" rx="3"/></g>
+ <g fill="#1d93d2"><rect x="483" y="510" width="34" height="7"/><rect x="923" y="510" width="34" height="7"/><rect x="483" y="610" width="34" height="7"/><rect x="923" y="610" width="34" height="7"/></g>
+ <rect x="110" y="698" width="1220" height="14" fill="#0a2c43"/><rect x="110" y="698" width="1220" height="2.5" fill="#7fd0f2"/>
+ <g fill="#f6c77a" filter="url(#gl)"><circle cx="190" cy="695" r="2.4"/><circle cx="230" cy="695" r="2.4"/><circle cx="270" cy="695" r="2.4"/><circle cx="310" cy="695" r="2.4"/><circle cx="350" cy="695" r="2.4"/><circle cx="390" cy="695" r="2.4"/><circle cx="430" cy="695" r="2.4"/><circle cx="470" cy="695" r="2.4"/><circle cx="510" cy="695" r="2.4"/><circle cx="550" cy="695" r="2.4"/><circle cx="590" cy="695" r="2.4"/><circle cx="630" cy="695" r="2.4"/><circle cx="670" cy="695" r="2.4"/><circle cx="710" cy="695" r="2.4"/><circle cx="750" cy="695" r="2.4"/><circle cx="790" cy="695" r="2.4"/><circle cx="830" cy="695" r="2.4"/><circle cx="870" cy="695" r="2.4"/><circle cx="910" cy="695" r="2.4"/><circle cx="950" cy="695" r="2.4"/><circle cx="990" cy="695" r="2.4"/><circle cx="1030" cy="695" r="2.4"/><circle cx="1070" cy="695" r="2.4"/><circle cx="1110" cy="695" r="2.4"/><circle cx="1150" cy="695" r="2.4"/><circle cx="1190" cy="695" r="2.4"/><circle cx="1230" cy="695" r="2.4"/></g>
+</g>
+ <g font-family="Alexandria,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle"><text x="140" y="760">الجامعة</text><text x="1300" y="760">الثانوية</text></g>
+ <g font-size="14" fill="#9cc9e3" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif"><text x="140" y="786">وجهتك</text><text x="1300" y="786">نقطة الانطلاق</text></g>
+ <g id="walker" transform="translate(1330 0)"><g stroke="#031628" stroke-width="5" stroke-linecap="round"><line class="leg1" x1="0" y1="684" x2="0" y2="698"/><line class="leg2" x1="0" y1="684" x2="0" y2="698"/></g>
+  <rect x="-8" y="660" width="16" height="26" rx="6" fill="#031628"/><circle cx="0" cy="650" r="8.5" fill="#031628"/><path d="M-13 642h26l-13-7Z" fill="#031628"/><path d="M11 642v9" stroke="#f2b55a" stroke-width="2.2"/><circle cx="11" cy="652" r="2.4" fill="#f2b55a"/></g>
+</svg>
+ <div class="in">
+  <span class="kick">برنامج توجيهي لطلاب وطالبات المرحلة الثانوية</span>
+  <h1>عبور</h1>
+  <div class="sub">من الثانوية إلى الجامعة</div>
+  <p class="lead">برنامج توجيهي نوعي يهيّئ طلاب المرحلة الثانوية للانتقال الأكاديمي والمهني، ببناء الوعي الذاتي وتعزيز الجاهزية الذهنية لاتخاذ قرارات مستقبلية واعية.</p>
+  <div class="acts"><a class="btn" href="#why">ابدأ العبور</a><a class="btn o" href="#numbers">لغة الأرقام</a></div>
+ </div>
+ <div class="spacer"></div>
+</section>
+<style>
+.partners{padding:clamp(28px,4vw,48px) max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.partners h2{font:500 15px "IBM Plex Sans Arabic",sans-serif;color:var(--soft);text-align:center;margin-bottom:20px}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1040px;margin:auto}
+.pc{background:#fff;border:1px solid #dcebf5;border-radius:20px;padding:22px 18px 16px;text-align:center;box-shadow:0 10px 30px -18px #0c3a5755;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px #0c3a5788}
+.pc .lg{height:96px;display:grid;place-items:center}.pc img{max-height:86px;max-width:100%;width:auto;object-fit:contain}
+.pc span{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #e6f0f7;font:700 14px Alexandria,sans-serif;color:#0c3a57}.pc small{display:block;color:#5d7889;font-size:13px}
+@media(max-width:700px){.pl{grid-template-columns:1fr}.pc .lg{height:80px}}
+</style>
+<section class="partners" aria-label="شركاء البرنامج"><h2>بالشراكة والتعاون مع</h2><div class="pl">
+ <div class="pc"><div class="lg"><img src="assets/qu.webp" alt="جامعة القصيم"></div><span>جامعة القصيم</span><small>إعداد طلاب الجامعة</small></div>
+ <div class="pc"><div class="lg"><img src="assets/ahliya.webp" alt="جمعية التنمية الأهلية بعنيزة"></div><span>جمعية التنمية الأهلية بعنيزة</span><small>شريك التنفيذ</small></div>
+ <div class="pc"><div class="lg"><img src="assets/hrsd.webp" alt="وزارة الموارد البشرية والتنمية الاجتماعية"></div><span>مركز التنمية الاجتماعية</span><small>وزارة الموارد البشرية والتنمية الاجتماعية</small></div>
+</div></section>
+
+<style>
+.about{display:grid;gap:clamp(22px,4vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:10px}.goals li{display:flex;gap:14px;align-items:center;background:var(--sky2);border-radius:14px;padding:12px 16px;font-weight:700}
+.goals b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:Alexandria}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.pillars div{border-top:4px solid var(--gold);background:var(--card);border-radius:0 0 12px 12px;padding:12px;font-weight:700;text-align:center;box-shadow:0 1px 0 var(--line)}
+.credit{margin-top:22px;padding:14px 18px;border-radius:14px;border:1px dashed var(--sky);color:var(--soft);font-size:15px}
+@media(max-width:820px){.about{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="about"><div class="in about">
+ <div>
+  <span class="tag">عن البرنامج</span>
+  <h2>مبادرة تمكّنك من اختيار تخصصك بثقة</h2>
+  <p class="lead">مبادرة نوعية تهدف إلى تمكين طلاب وطالبات المرحلة الثانوية من اختيار التخصص الجامعي الأنسب، وتزويدهم بمهارات النجاح.</p>
+  <h3 style="margin-top:22px">رؤيتنا</h3>
+  <p style="font:700 22px/1.5 Alexandria,sans-serif;color:var(--sky)">جيل واعٍ، طموح، ومستعد لبناء مستقبل الوطن.</p>
+  <h3 style="margin-top:22px">محاور البرنامج</h3>
+  <div class="pillars"><div>الاستعداد الذهني</div><div>الوعي الذاتي</div><div>الفارق الأكاديمي</div><div>تحمّل المسؤولية</div></div>
+ </div>
+ <div>
+  <h3>أهدافنا</h3>
+  <ul class="goals"><li><b>١</b>تحديد الميول المهنية</li><li><b>٢</b>التعرف على التخصصات الجامعية</li><li><b>٣</b>تنمية المهارات الشخصية</li><li><b>٤</b>اتخاذ قرار جامعي مستنير</li></ul>
+  <p class="credit">إعداد طلاب جامعة القصيم، بالتعاون مع مركز التنمية الاجتماعية وجمعية التنمية الأهلية بعنيزة.</p>
+ </div>
+</div></section>
+
+<section class="band dark" id="why"><div class="in">
+ <span class="tag">المحطة الأولى</span>
+ <h2>أهمية تحديد التخصص المستقبلي</h2>
+ <p class="lead">اختيار التخصص هو أول قرار مصيري في حياتك؛ فهو يؤثر في مستقبلك العلمي والمهني، ويسهم في تحديد مجال عملك وفرصك الوظيفية.</p>
+ <div class="grid" style="margin-top:26px">
+  <div class="card"><h3>معرفة الذات</h3><p>أن تتعرف على قدراتك وميولك واهتماماتك حتى تختار تخصصًا يتناسب مع شخصيتك وقدراتك.</p><p style="color:#f1c46f;font-weight:700;margin:0">اسأل نفسك:</p><ul style="margin:6px 0 0;padding-inline-start:20px"><li>وش المواد اللي تحبها؟</li><li>وش المجال اللي ترغب فيه مهنياً وأكاديمياً؟</li><li>وش أسلوبك في الدراسة؟</li></ul></div>
+  <div class="card"><h3>اتخاذ القرار</h3><p>بعد الاطلاع ومراعاة محاور مثلث الاختيار الذكي، تذكّر أن القرار النهائي مسؤوليتك وحدك. كن مرناً ومستعداً للنمو؛ فالوعي بالذات رحلة متجددة لا تتوقف عند نموذج نظري، واتخذ قرارك بلا مجاملات للآخرين ولا لنفسك.</p></div>
+  <div class="card"><h3>الدافعية والاستمرارية</h3><p>الدافعية هي الحماس والرغبة في دراسة التخصص، والاستمرارية مواصلة الاجتهاد رغم الصعوبات حتى تحقيق الهدف. هما رحلة يكمّل بعضها بعضاً، وهما أكثر ما سيحوّل حياتك الجامعية، من اليوم حتى القبول وما بعده.</p></div>
+ </div>
+</div></section>
+
+<style>
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.trisvg{width:100%;max-width:460px;height:auto;margin:auto;display:block}
+.sl{margin-bottom:16px}.sl label{display:flex;justify-content:space-between;font-weight:700}.sl output{color:var(--sky);font-family:Alexandria}
+input[type=range]{width:100%;accent-color:var(--sky);height:36px}
+.verdict{padding:16px 18px;border-radius:14px;background:var(--sky2);font-weight:700;min-height:64px}
+@media(max-width:760px){.tri{grid-template-columns:1fr}}
+</style>
+<section class="band" id="triangle"><div class="in tri">
+ <div>
+  <span class="tag">المحطة الثانية</span>
+  <h2>مثلث الاختيار الذكي</h2>
+  <p class="lead">الاختيار الذكي موازنة عملية بين ثلاثة أضلاع: الشغف والميول، والقدرات والمهارات، والفرص الوظيفية واحتياج سوق العمل. قيّم التخصص الذي تفكر فيه وشاهد مثلثك يتشكّل.</p>
+  <div class="sl"><label for="t1">الشغف والميول <output id="o1">٣</output></label><input type="range" id="t1" min="1" max="5" value="3"></div>
+  <div class="sl"><label for="t2">القدرات والمهارات <output id="o2">٣</output></label><input type="range" id="t2" min="1" max="5" value="3"></div>
+  <div class="sl"><label for="t3">الفرص الوظيفية وسوق العمل <output id="o3">٣</output></label><input type="range" id="t3" min="1" max="5" value="3"></div>
+  <div class="verdict" id="tv" aria-live="polite">حرّك المؤشرات لتقييم التخصص.</div>
+ </div>
+ <svg class="trisvg" viewBox="0 0 460 420" role="img" aria-label="مثلث الاختيار الذكي">
+  <polygon points="230,60 60,354 400,354" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <polygon points="230,158 145,305 315,305" fill="none" stroke="var(--line)" stroke-dasharray="4 6"/>
+  <polygon id="tp" points="230,148 128,325 332,325" fill="#1d93d233" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="230" cy="60" r="9" fill="var(--gold)"/><circle cx="60" cy="354" r="9" fill="var(--gold)"/><circle cx="400" cy="354" r="9" fill="var(--gold)"/>
+  <text x="230" y="36" text-anchor="middle" font-weight="700" fill="currentColor" font-size="17">الشغف والميول</text>
+  <text x="60" y="392" text-anchor="middle" font-weight="700" fill="currentColor" font-size="16">الفرص الوظيفية</text>
+  <text x="400" y="392" text-anchor="middle" font-weight="700" fill="currentColor" font-size="16">القدرات والمهارات</text>
+ </svg>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:22px;align-items:stretch;margin-top:26px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 96px 80px;gap:10px;align-items:center;margin-bottom:12px}
+.fld input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);text-align:center}
+.fld small{color:var(--soft)}
+.res{background:var(--navy);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.res .n{font:800 clamp(56px,9vw,92px)/1 Alexandria,sans-serif;color:#7fd0f5}.res p{color:#b9d6e8;margin:8px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}.steps li::before{content:counter(s,arabic-indic);flex:none;width:32px;height:32px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font:700 15px Alexandria}
+.note{border-inline-start:4px solid var(--gold);padding:10px 16px;background:light-dark(#fbf5ea,#2a2412);border-radius:0 10px 10px 0;margin-top:18px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="weighted" style="background:var(--sky2)"><div class="in">
+ <span class="tag" style="background:var(--card)">المحطة الثالثة</span>
+ <h2>النسبة الموزونة وطريقة حسابها</h2>
+ <p class="lead">النسبة الموزونة معيار تستخدمه الجامعات للمفاضلة بين المتقدمين، وتختلف طريقة حسابها من جامعة إلى أخرى ومن تخصص إلى آخر. تُحسب عادةً من ثلاثة عناصر: معدل الثانوية العامة (يعكس مستواك الدراسي)، واختبار القدرات (يقيس المهارات العقلية والتحليلية)، والاختبار التحصيلي (يقيس استيعابك للمعارف الدراسية).</p>
+ <div class="calc">
+  <div class="card">
+   <h3>احسب نسبتك الموزونة</h3>
+   <div class="fld" style="font-size:13px;color:var(--soft);margin-bottom:4px"><span>العنصر</span><span style="text-align:center">درجتك</span><span style="text-align:center">الوزن ٪</span></div>
+   <div class="fld"><label for="w1">معدل الثانوية العامة</label><input id="w1" type="number" inputmode="decimal" min="0" max="100" value="92"><input id="p1" type="number" min="0" max="100" value="30" aria-label="وزن الثانوية"></div>
+   <div class="fld"><label for="w2">اختبار القدرات</label><input id="w2" type="number" inputmode="decimal" min="0" max="100" value="80"><input id="p2" type="number" min="0" max="100" value="30" aria-label="وزن القدرات"></div>
+   <div class="fld"><label for="w3">الاختبار التحصيلي</label><input id="w3" type="number" inputmode="decimal" min="0" max="100" value="78"><input id="p3" type="number" min="0" max="100" value="40" aria-label="وزن التحصيلي"></div>
+   <small>الأوزان الافتراضية ٣٠٪ / ٣٠٪ / ٤٠٪ — عدّلها حسب معادلة الجامعة والتخصص. الدرجات المعروضة مثال.</small>
+  </div>
+  <div class="res" aria-live="polite"><span>نسبتك الموزونة</span><div class="n" id="wr">٨٢٫٨</div><p id="wn">من ١٠٠</p></div>
+ </div>
+ <h3 style="margin-top:30px">كيف تختار تخصصك بناءً على النسبة الموزونة؟</h3>
+ <ol class="steps"><li>احسب نسبتك الموزونة وفق المعادلة المعتمدة في الجامعة.</li><li>تعرّف على شروط القبول والنسب المطلوبة لدى الجامعة التي تتقدم إليها.</li><li>ضع عدة خيارات مناسبة لرغباتك مع مراعاة النسبة الموزونة لتزيد فرص قبولك.</li></ol>
+ <p class="note"><b>ملاحظة مهمة:</b> لا توجد نسبة موزونة ثابتة لجميع التخصصات؛ فهي تختلف باختلاف الجامعة والتخصص وسنة القبول وعدد المتقدمين.</p>
+</div></section>
+
+<style>
+.cmp{display:grid;gap:14px;margin-top:26px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.row h3{margin:0;padding:18px;background:var(--navy);color:#fff;font-size:17px;display:flex;align-items:center}
+.row .s,.row .u{padding:16px 18px}.row .s{color:var(--soft)}.row .u{background:var(--sky2)}
+.row .ar{display:grid;place-items:center;color:var(--gold);font-size:26px;background:linear-gradient(90deg,var(--sky2) 50%,var(--card) 50%)}
+.row .s b,.row .u b{display:block;font:700 13px Alexandria;color:var(--sky);margin-bottom:4px}.row .s b{color:var(--soft)}
+@media(max-width:760px){.row{grid-template-columns:1fr}.row .ar{display:none}}
+</style>
+<section class="band" id="compare"><div class="in">
+ <span class="tag">المحطة الرابعة</span>
+ <h2>الفرق بين المدرسة والجامعة</h2>
+ <p class="lead">على الضفة الأولى نظام تعرفه جيداً، وعلى الضفة الأخرى عالم أوسع يعتمد عليك أنت.</p>
+ <div class="cmp">
+  <div class="row"><h3>طبيعة الدراسة</h3><div class="s"><b>في المدرسة</b>تعتمد على الحفظ والاستذكار المباشر للمعلومات المقررة دون توسع كبير.</div><div class="ar">←</div><div class="u"><b>في الجامعة</b>تعتمد على الفهم والتحليل والقراءة والبحث والربط بين الأفكار بعمق أكبر.</div></div>
+  <div class="row"><h3>اختيار التخصص والمقررات</h3><div class="s"><b>في المدرسة</b>الجدول والمواد ثابتة وموحدة لجميع الطلاب وتحددها إدارة المدرسة.</div><div class="ar">←</div><div class="u"><b>في الجامعة</b>تختار تخصصك الأكاديمي وتبني جدولك ومقرراتك بنفسك وفق خطتك الدراسية.</div></div>
+  <div class="row"><h3>مصادر التعلم والبحث</h3><div class="s"><b>في المدرسة</b>يقتصر المنهج غالباً على الكتاب المدرسي الواحد وشرح المعلم داخل الصف.</div><div class="ar">←</div><div class="u"><b>في الجامعة</b>تعتمد على المراجع العلمية والعروض التقديمية والمكتبات الرقمية لتوسيع فهمك.</div></div>
+  <div class="row"><h3>الاختبارات والتقييم</h3><div class="s"><b>في المدرسة</b>اختبارات دورية متكررة تركز على استرجاع المعلومات، مع متابعة مستمرة للواجبات.</div><div class="ar">←</div><div class="u"><b>في الجامعة</b>اختبارات أقل عدداً وأشمل، وتتوزع الدرجة بين الاختبار النهائي وأعمال السنة والاختبارات القصيرة والحضور والمشاركة.</div></div>
+  <div class="row"><h3>البيئة والعلاقات</h3><div class="s"><b>في المدرسة</b>بيئة محدودة ومألوفة يغلب عليها التوجيه المباشر والتواصل مع نفس الزملاء.</div><div class="ar">←</div><div class="u"><b>في الجامعة</b>بيئة أكثر انفتاحاً وتنوعاً وحرية؛ تبني فيها علاقات اختيارية مع زملاء يشاركونك الهدف، ومع الدكاترة بالاحترام والمبادرة.</div></div>
+ </div>
+</div></section>
+
+<style>
+.path{position:relative;margin-top:28px;display:grid;gap:16px;padding-inline-start:44px}
+.path::before{content:"";position:absolute;inset-block:10px;inset-inline-start:15px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,#8fd0f2 0 14px,transparent 14px 22px)}
+.path .card{position:relative}.path .card::before{content:"";position:absolute;inset-inline-start:-38px;top:24px;width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--navy)}
+</style>
+<section class="band dark" id="wishes"><div class="in">
+ <span class="tag">المحطة الخامسة</span>
+ <h2>أهمية ترتيب رغبات التخصص</h2>
+ <p class="lead">النظام يفرز رغباتك بالتسلسل؛ فترتيبك لها هو خريطة عبورك.</p>
+ <div class="path">
+  <div class="card"><h3>حدّد مسارك المستقبلي</h3><p style="margin:0">ضع في البداية التخصصات التي تناسب شغفك ولها مستقبل وظيفي ناجح بإذن الله، بعيداً عن رغبات الأسرة وآراء الأصدقاء.</p></div>
+  <div class="card"><h3>رتّب حسب الرغبة لا النسبة: اجعل درجاتك تخدم رغباتك</h3><p style="margin:0">ضع حلمك في المقدمة لتختار التخصص الذي يناسبك فعلياً وبكل أريحية، وتذكّر أن الدرجات العالية تمنحك حرية الاختيار، بينما انخفاضها قد يقيّد خياراتك ويجبرك على تخصصات محدودة.</p></div>
+  <div class="card"><h3>وفّر وقتك وجهدك</h3><p style="margin:0">اطّلع على الخطة الدراسية لكل تخصص مسبقاً لتتجنب الندم وتحويل التخصص مستقبلاً وتضييع وقت كان يمكن أن تثمر فيه.</p></div>
+  <div class="card"><h3>ابنِ خطة بديلة ذكية</h3><p style="margin:0">تدرّج برغباتك بواقعية وفق نسبتك الموزونة، ولا تضع أي تخصص لا يمكن أن تتقبل دراسته حتى لو كان له مستقبل وظيفي ممتاز.</p></div>
+  <div class="card"><h3>عزّز دافعيتك بالمعرفة</h3><p style="margin:0">استشر طلاباً وخريجين في التخصص الذي تطمح له قبل الاعتماد، لتدخل الجامعة بقناعة وحماس من أول يوم.</p></div>
+ </div>
+</div></section>
+
+<style>
+.rules{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:26px}
+.rules .card h3{display:flex;gap:10px;align-items:baseline}.rules .card h3 span{color:var(--soft);font-size:14px;font-weight:500}
+.mini{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--sky2)}
+.mini input{width:84px;height:44px;border:1px solid var(--line);border-radius:10px;text-align:center;background:var(--bg);color:var(--ink)}
+.mini output{font:800 22px Alexandria;color:var(--sky)}
+</style>
+<section class="band" id="rules"><div class="in">
+ <span class="tag">المحطة السادسة</span>
+ <h2>الأنظمة واللوائح الجامعية</h2>
+ <p class="lead">قواعد اللعبة على الضفة الأخرى. اعرفها قبل أن تصل.</p>
+ <div class="rules">
+  <div class="card"><h3>آلية الدراسة <span>نظام المقررات</span></h3><p>لا صفوف ولا جداول ثابتة مثل المدرسة؛ دراستك «خطة دراسية» مقسمة إلى مقررات وساعات معتمدة، ومتى أنهيت ساعات خطتك بنجاح تتخرج، ولكل مادة وزنها في المعدل.</p></div>
+  <div class="card"><h3>الحضور والغياب <span>نظام الحرمان</span></h3><p>يُحسب الحضور لكل مادة على حدة، وإذا تجاوز غيابك النسبة المسموحة (٢٥٪) دون عذر رسمي مقبول تتحول المادة إلى «حرمان» ولا تستطيع دخول اختبارها النهائي.</p>
+   <div class="mini"><label for="lec">محاضرات المادة في الفصل</label><input id="lec" type="number" min="1" max="200" value="45"><span>أقصى غياب:</span><output id="abs">١١</output><span>محاضرة</span></div></div>
+  <div class="card"><h3>تسجيل المواد <span>الحذف والإضافة</span></h3><p>كطالب مستجد تنزّل الجامعة جدولك تلقائياً، وبعدها في بداية كل فصل تُفتح فترة تضيف فيها مواد أو تحذف أو تغيّر أوقات المحاضرات حسب خطتك والمقاعد المتاحة.</p></div>
+  <div class="card"><h3>العبء الدراسي <span>ساعات الفصل</span></h3><p>نظام يمنع الضغط الزائد ويراعي الفروق بين الطلاب: للساعات التي تسجلها في الفصل حد أدنى (غالباً ١٢ ساعة) وحد أعلى (تقريباً ٢٠ ساعة) يزيد أو ينقص حسب معدلك التراكمي ومستواك الدراسي.</p></div>
+  <div class="card"><h3>مكافأة التفوق</h3><p>إضافةً إلى المكافأة الشهرية الأساسية، تشجّع الجامعة المتفوقين بمكافأة تفوق إضافية لمن يحققون معدلات عالية محددة.</p></div>
+  <div class="card"><h3>مرتبة الشرف</h3><p>شهادة تميّز تُسجَّل في وثيقة تخرجك: الأولى لمعدل تراكمي ٤٫٧٥ فأعلى، والثانية من ٤٫٢٥ إلى ٤٫٧٤، بشرط ألا يرسب الطالب في أي مقرر طوال دراسته، وأن يتخرج ضمن المدة النظامية لتخصصه.</p></div>
+ </div>
+</div></section>
+
+<style>
+.skills{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.sk{background:#ffffff14;border:1px solid #ffffff26;border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.sk svg{width:40px;height:40px;margin-bottom:10px;color:#7fd0f5}.sk h3{font-size:18px;color:#fff}.sk p{margin:0;color:#c7dfee}
+.skillsband{background:linear-gradient(160deg,#0c3a57,#12628f)}
+</style>
+<section class="band skillsband" id="skills" style="color:#fff"><div class="in">
+ <span class="tag" style="background:#ffffff1a;color:#8fd0f2">المحطة السابعة</span>
+ <h2>المهارات الواجب توفرها لدى الطالب الجامعي</h2>
+ <p class="lead" style="color:#b9d6e8">ثماني مهارات تحملها معك في حقيبة العبور.</p>
+ <div class="skills" id="skl">
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>إدارة الوقت وتنظيم الأولويات</h3><p>الموازنة بذكاء بين المحاضرات والمذاكرة والأنشطة الطلابية دون ضغط أو تأجيل.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><h3>التعلّم الذاتي والبحث</h3><p>دوّن ملاحظاتك وأهم النقاط أثناء المحاضرة، ثم اعتمد على نفسك في البحث وتطوير معارفك خارج حدودها؛ فهذا سر التفوق الجامعي.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14 15.2c2.8-.6 5.6.8 6.6 4.8"/></svg><h3>التواصل الفعّال والعمل الجماعي</h3><p>بناء علاقات إيجابية مع الأساتذة والزملاء، والعمل بروح الفريق في المشاريع والأبحاث المشتركة.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M12 7 5 10l7 3 7-3-7-3Z"/><path d="M4 21h16"/></svg><h3>اتخاذ القرار وتحمّل المسؤولية</h3><p>اختيار المقررات وتنظيم الجدول والتعامل مع التحديات الأكاديمية بوعي واستقلالية.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0Z"/><circle cx="12" cy="12" r="2.5"/></svg><h3>المرونة والانتباه للتفاصيل</h3><p>سرعة التكيّف مع البيئة الجامعية، ومتابعة الإعلانات والمواعيد الأكاديمية بدقة لتجنب أي تعثر.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg><h3>المبادرة وبناء السيرة الذاتية</h3><p>استغل الأندية الطلابية والعمل التطوعي والدورات لصقل شخصيتك وبناء سيرة ذاتية قوية منذ السنة الأولى.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>استخدام التقنية الرقمية</h3><p>إتقان المنصات التعليمية وبرامج العروض والتقارير، وتوظيف أدوات الذكاء الاصطناعي بوعي وأمانة علمية لدعم تعلمك.</p></div>
+  <div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><h3>حل المشكلات</h3><p>تحليل المعلومات بعمق والتعامل بهدوء ومنطقية مع أي تحدٍّ دراسي أو موقف طارئ خلال مسيرتك الجامعية.</p></div>
+ </div>
+</div></section>
+
+<style>
+.gpa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:start}th{background:var(--navy);color:#fff;font:700 14px Alexandria}td.n{direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crs{display:grid;gap:8px}.crs .r{display:grid;grid-template-columns:minmax(0,1fr) 70px 150px 44px;gap:8px}
+.crs input,.crs select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.x{border:0;background:var(--sky2);border-radius:10px;cursor:pointer;color:var(--ink)}
+.gres{display:flex;align-items:center;gap:18px;margin-top:14px;padding:16px;border-radius:16px;background:var(--navy);color:#fff}.gres .n{font:800 52px/1 Alexandria;color:#7fd0f5}
+@media(max-width:860px){.gpa{grid-template-columns:1fr}}
+@media(max-width:520px){.crs .r{grid-template-columns:minmax(0,1fr) 64px 44px}.crs .r select{grid-column:1/-1;grid-row:2}th,td{padding:8px 7px}}
+.gres{flex-wrap:wrap}.gres>div:last-child{flex:1 1 180px}
+</style>
+<section class="band" id="gpa"><div class="in">
+ <span class="tag">المحطة الثامنة</span>
+ <h2>آلية المعدل الجامعي وطرق المحافظة عليه</h2>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h3>كيف يعمل المعدل الجامعي؟</h3><ul style="margin:0;padding-inline-start:20px"><li>تبدأ مسيرتك بمعدل كامل (٥ من ٥)، وتحدده درجاتك ومثابرتك.</li><li>الانخفاض البسيط في منتصف الدراسة أمر طبيعي وقابل للتعديل بالجد والاجتهاد.</li><li>المعدل التراكمي ركيزة أساسية في المفاضلة الوظيفية مستقبلاً.</li></ul></div>
+  <div class="card"><h3>كيف تحافظ على معدلك؟</h3><ul style="margin:0;padding-inline-start:20px"><li><b>الوعي بالمسؤولية:</b> استشعر أهمية المرحلة والتزم بتطوير ذاتك.</li><li><b>المذاكرة الذكية:</b> اختر أساليب المذاكرة التي تناسب قدراتك.</li><li><b>إدارة الوقت:</b> سلّم المتطلبات والمهام في مواعيدها.</li><li><b>العلاقات الإيجابية:</b> تواصل بفاعلية مع الزملاء وأعضاء هيئة التدريس.</li></ul></div>
+ </div>
+ <div class="gpa">
+  <div><h3>سلّم التقديرات</h3>
+   <div class="scroll"><table><thead><tr><th>بالعربي</th><th>بالإنجليزي</th><th>التقدير</th><th>الدرجة المئوية</th><th>المعدل من ٥</th></tr></thead><tbody id="gt"></tbody></table></div>
+  </div>
+  <div class="card"><h3>جرّب: احسب معدلك الفصلي</h3>
+   <div class="crs" id="crs"></div>
+   <button class="btn o" id="add" style="margin-top:10px;color:var(--sky)">+ إضافة مقرر</button>
+   <div class="gres" aria-live="polite"><div class="n" id="gv">–</div><div id="gm">أضف مقرراتك لترى معدلك.</div></div>
+   <small style="color:var(--soft)">المقررات المعروضة مثال؛ غيّرها بمقرراتك.</small>
+  </div>
+ </div>
+</div></section>
+
+<section class="band dark" id="advisor"><div class="in">
+ <span class="tag">المحطة التاسعة</span>
+ <h2>الإرشاد الأكاديمي ودور المرشد</h2>
+ <p class="lead">المرشد الأكاديمي يختصر عليك طريق استكشاف الحياة الجامعية، ويحميك من الأخطاء، ويوجهك عند حدوث أي اختلاف في خطتك الدراسية.</p>
+ <div class="grid" style="margin-top:22px">
+  <div class="card"><h3>تنظيم الجداول</h3><p style="margin:0">اختيار المواد المناسبة دون تعارض أو ضغط زائد.</p></div>
+  <div class="card"><h3>فهم الأنظمة</h3><p style="margin:0">توضيح شروط الحذف والإضافة والاعتذار والإنذارات الأكاديمية.</p></div>
+  <div class="card"><h3>متابعة المستوى</h3><p style="margin:0">التوجيه لرفع المعدل أو تجاوز أي تعثر مبكر.</p></div>
+  <div class="card"><h3>التوجيه المهني</h3><p style="margin:0">ترشيح المقررات والفرص التدريبية المفيدة لما بعد التخرج.</p></div>
+ </div>
+ <p class="note" style="background:#ffffff12;color:#fff"><b>نصيحة:</b> راجع مرشدك باستمرار، ولا تنتظر وقوع المشكلة لتتوجه إليه.</p>
+</div></section>
+
+<style>
+.mist{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.mi{display:flex;gap:14px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.mi i{flex:none;width:34px;height:34px;border-radius:50%;background:#e2574c1f;color:#d4483d;display:grid;place-items:center;font:800 18px Alexandria;font-style:normal}
+.fix{background:var(--sky2);border-radius:20px;padding:22px}
+.trio{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.trio span{flex:1;min-width:110px;text-align:center;padding:14px 8px;border-radius:14px;background:var(--navy);color:#fff;font:700 17px Alexandria}
+@media(max-width:860px){.mist{grid-template-columns:1fr}}
+</style>
+<section class="band" id="mistakes"><div class="in">
+ <span class="tag">المحطة العاشرة</span>
+ <h2>أخطاء شائعة لطلاب السنة الأولى</h2>
+ <div class="mist">
+  <div>
+   <div class="mi"><i>!</i><div><h3>اعتبار الجامعة كالمدرسة وتأجيل المحاضرات</h3><p style="margin:0">التراكم سريع جداً وأثره قد يكون الأسوأ على مستقبلك؛ فالجامعة تحتاج متابعة مستمرة.</p></div></div>
+   <div class="mi"><i>!</i><div><h3>تجنّب سؤال الدكتور أو طلب المساعدة</h3><p style="margin:0">الخوف من السؤال يعيق معالجة المشكلات الأكاديمية؛ فالمسؤولية والعملية التعليمية متكاملتان. القاعدة: تدرّب على المسؤولية وتعلّم بالطريقة الصحيحة.</p></div></div>
+   <div class="mi"><i>!</i><div><h3>إهمال المعدل من أول فصل</h3><p style="margin:0">تبدأ بمعدل (٥)، والسنة الأولى هي الأساس الذي يسهل فيه التحكم، ويصعب رفع المعدل إذا بدأ منخفضاً. لا تعتمد على مقولة «بعدين أرفع معدلي».</p></div></div>
+   <div class="mi"><i>!</i><div><h3>الانجراف وراء كلام المحيطين</h3><p style="margin:0">الاعتماد الكلي على آراء الآخرين يضع مستقبلك في مسار رسمته تجاربهم ومخاوفهم، لا اختيارك أنت.</p></div></div>
+  </div>
+  <div class="fix">
+   <h3 style="font-size:22px">كيف تتفادى الأخطاء وتصنع تميّزك؟</h3>
+   <p><b>تأثير الأخطاء على المعدل:</b> نعم قد تؤثر، ولا يوجد إنسان لا يخطئ، لكن الخطأ الأكبر هو الاستمرار فيه.</p>
+   <p><b>تحمّل المسؤولية والتطوير:</b> اكتشف أخطاءك وعدّلها بنفسك ولا تنتظر من يصححها لك؛ أضف جديداً وطوّر أعمالك وواجباتك لتصل إلى التميز المستمر.</p>
+   <p><b>ركائز النجاح والوقاية:</b> عادات بسيطة منذ بداية الفصل، والنجاح يعتمد على ثلاث ركائز:</p>
+   <div class="trio"><span>الالتزام</span><span>التنظيم</span><span>الاستمرارية</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="balance" style="background:var(--sky2)"><div class="in">
+ <span class="tag" style="background:var(--card)">المحطة الأخيرة</span>
+ <h2>الوعي بالمسؤولية وإدارة الأولويات</h2>
+ <div class="grid" style="margin-top:22px">
+  <div class="card"><h3>المسؤولية وحرية القرار</h3><p style="margin:0">الانتقال للجامعة يجعلك المسؤول الأول عن وقتك وقراراتك، والحرية هنا سلاح ذو حدين.</p></div>
+  <div class="card"><h3>توازن لا انعزال</h3><p style="margin:0">النجاح لا يعني إلغاء الحياة أو الترفيه، بل إدارة ذكية تعطي كل جانب حقه.</p></div>
+  <div class="card"><h3>ترتيب الأولويات</h3><p style="margin:0">ابدأ بالدراسة والمراجعة أولاً، واجعل الترفيه واللقاءات مكافأة بعد الإنجاز لا هروباً من الالتزام.</p></div>
+  <div class="card"><h3>المرونة</h3><p style="margin:0">جدول يومي منظم بمرونة يمنع التراكمات، ويتيح لك الاستمتاع بوقتك دون تأنيب ضمير.</p></div>
+ </div>
+</div></section>
+
+<style>
+.nums{background:linear-gradient(160deg,#06223a,#0c3a57 60%,#12628f);color:#fff;position:relative;overflow:hidden}
+.ng{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px}
+.nc{border:1px solid #ffffff24;background:#ffffff0d;border-radius:20px;padding:22px 18px;text-align:center}
+.nc b{display:block;font:800 clamp(40px,5vw,60px)/1.15 Alexandria,sans-serif;color:#7fd0f5;font-variant-numeric:tabular-nums}
+.nc span{color:#cfe4f1;font-weight:500}
+.nc.live{grid-column:span 2;background:linear-gradient(135deg,#f2b55a26,#ffffff0d);border-color:#f2b55a66}
+.nc.live b{color:#f6c77a;font-size:clamp(56px,8vw,92px)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-inline-end:6px;box-shadow:0 0 0 0 #3ddc8499;animation:pu 1.8s infinite}
+@keyframes pu{to{box-shadow:0 0 0 10px #3ddc8400}}
+@media(max-width:860px){.ng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nc.live{grid-column:1/-1}}
+</style>
+<section class="band nums" id="numbers"><div class="in">
+ <span class="tag" style="background:#ffffff1a;color:#8fd0f2">لغة الأرقام</span>
+ <h2>البرنامج بالأرقام</h2>
+ <p class="lead" style="color:#b9d6e8">رحلة عبور كاملة في أرقام، ومعها عدد زوار هذه الصفحة مباشرة.</p>
+ <div class="ng">
+  <div class="nc live"><span><i class="dot"></i>إجمالي زيارات الصفحة</span><b data-live="visits">—</b><span id="today" style="font-size:14px"></span></div>
+  <div class="nc live"><span><i class="dot"></i>زوار مختلفون</span><b data-live="visitors">—</b><span style="font-size:14px">عبروا معنا حتى الآن</span></div>
+  <div class="nc"><b data-n="10">١٠</b><span>محطات للعبور</span></div>
+  <div class="nc"><b data-n="8">٨</b><span>مهارات جامعية</span></div>
+  <div class="nc"><b data-n="6">٦</b><span>أنظمة ولوائح</span></div>
+  <div class="nc"><b data-n="4">٤</b><span>أهداف للبرنامج</span></div>
+  <div class="nc"><b data-n="4">٤</b><span>محاور رئيسية</span></div>
+  <div class="nc"><b data-n="3">٣</b><span>جهات شريكة</span></div>
+  <div class="nc"><b data-n="5">٥</b><span>معدلك الجامعي يبدأ كاملاً من ٥</span></div>
+  <div class="nc"><b data-n="25" data-s="٪">٢٥٪</b><span>حد الغياب قبل الحرمان</span></div>
+ </div>
+</div></section>
+
+<style>
+.end{position:relative;min-height:440px;display:grid;place-items:end center;text-align:center;color:#fff;background:#0c3a57 url(assets/walk.webp) center/cover;padding:40px 16px}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c3a5700 30%,#0c3a57ee 85%)}
+.end>*{position:relative}.end h2{font-size:clamp(30px,5vw,52px)}
+.foot{background:#0a2c43;color:#b9d6e8;text-align:center;padding:26px 16px;font-size:15px}.foot b{color:#fff}.hs{color:#7fd0f5;margin-top:6px;word-spacing:10px}
+</style>
+<section class="end"><div><h2>رحلتك نحو القمة تبدأ من هنا</h2><a class="btn" href="#home" style="background:var(--gold)">عُد إلى بداية الجسر</a></div></section>
+<footer class="foot"><b>عبور من الثانوية إلى الجامعة</b><br>إعداد طلاب جامعة القصيم بالتعاون مع مركز التنمية الاجتماعية وجمعية التنمية الأهلية بعنيزة<div class="hs">#عبور #رؤية_السعودية_2030 #قادة_المستقبل #تأهيل_المستقبل</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* scroll walker */
+const walker=$('#walker'),bar=$('#bar'),links=[...document.querySelectorAll('#nav a')];
+function onScroll(){const h=document.documentElement,t=Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight));bar.style.width=(t*100)+'%';
+ if(walker){const x=1330-t*1220;walker.setAttribute('transform',`translate(${x} 0)`);walker.querySelector('.leg1').setAttribute('transform',`rotate(${Math.sin(t*90)*14} 0 684)`);walker.querySelector('.leg2').setAttribute('transform',`rotate(${-Math.sin(t*90)*14} 0 684)`)}
+ let cur=null;for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<140)cur=a}links.forEach(a=>a.classList.toggle('on',a===cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* triangle */
+const T=[$('#t1'),$('#t2'),$('#t3')],names=['الشغف والميول','القدرات والمهارات','الفرص الوظيفية'];
+const C=[230,256],V=[[230,60],[400,354],[60,354]];
+function tri(){const v=T.map(i=>+i.value);v.forEach((n,i)=>$('#o'+(i+1)).textContent=AR(n));
+ $('#tp').setAttribute('points',V.map((p,i)=>{const f=.2+.8*(v[i]-1)/4;return [C[0]+(p[0]-C[0])*f,C[1]+(p[1]-C[1])*f].map(n=>n.toFixed(1)).join(',')}).join(' '));
+ const mn=Math.min(...v),mx=Math.max(...v),w=names[v.indexOf(mn)];
+ $('#tv').textContent=mn>=4?'مثلث متوازن وقوي: هذا التخصص يستحق أن يكون في مقدمة رغباتك.':mx-mn>=2?`المثلث مائل نحو جانب واحد؛ راجع ضلع «${w}» قبل أن تعتمد هذا التخصص.`:mn<=2?`كل الأضلاع تحتاج تقوية، وأضعفها «${w}». ابحث أكثر أو جرّب تخصصاً آخر.`:`اختيار معقول؛ قوِّ ضلع «${w}» بالاطلاع وسؤال المختصين.`}
+T.forEach(i=>i.addEventListener('input',tri));tri();
+
+/* weighted */
+const W=['w1','w2','w3','p1','p2','p3'].map(i=>$('#'+i));
+function wc(){const g=W.slice(0,3).map(i=>Math.min(100,Math.max(0,+i.value||0))),p=W.slice(3).map(i=>+i.value||0),s=p.reduce((a,b)=>a+b,0);
+ const r=g.reduce((a,x,i)=>a+x*p[i]/100,0);$('#wr').textContent=s===100?AR(r.toFixed(1)):'–';$('#wn').textContent=s===100?'من ١٠٠':`مجموع الأوزان ${AR(s)}٪ — يجب أن يساوي ١٠٠٪`;store.set('w',W.map(i=>i.value))}
+const ws=store.get('w');if(ws)W.forEach((i,k)=>i.value=ws[k]);W.forEach(i=>i.addEventListener('input',wc));wc();
+
+/* absence */
+const lec=$('#lec');const ab=()=>{$('#abs').textContent=AR(Math.floor((+lec.value||0)*.25))};lec.addEventListener('input',ab);ab();
+
+/* grades + gpa */
+const G=[['أ+','A+','ممتاز مرتفع','95 - 100',5],['أ','A','ممتاز','90 - أقل من 95',4.75],['ب+','B+','جيد جداً مرتفع','85 - أقل من 90',4.5],['ب','B','جيد جداً','80 - أقل من 85',4],['ج+','C+','جيد مرتفع','75 - أقل من 80',3.5],['ج','C','جيد','70 - أقل من 75',3],['د+','D+','مقبول مرتفع','65 - أقل من 70',2.5],['د','D','مقبول','60 - أقل من 65',2],['هـ','F','راسب','أقل من 60',1]];
+$('#gt').innerHTML=G.map(g=>`<tr><td><b>${g[0]}</b></td><td class="n">${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td><td class="n">${g[4].toFixed(2)}</td></tr>`).join('');
+let rows=store.get('crs')||[['لغة عربية',2,'A+'],['رياضيات',3,'B+'],['مهارات الاتصال',2,'A'],['مقدمة في الحاسب',3,'B']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawC(){$('#crs').innerHTML=rows.map((r,i)=>`<div class="r" data-i="${i}"><input aria-label="اسم المقرر" value="${esc(r[0])}" data-f="0"><input aria-label="الساعات" type="number" min="1" max="8" value="${+r[1]||1}" data-f="1"><select aria-label="التقدير" data-f="2">${G.map(g=>`<option value="${g[1]}"${g[1]===r[2]?' selected':''}>${g[1]} · ${g[2]}</option>`).join('')}</select><button type="button" class="x" aria-label="حذف">×</button></div>`).join('');gpa()}
+function gpa(){let h=0,p=0,f=false;rows.forEach(r=>{const g=G.find(x=>x[1]===r[2]);const hr=+r[1]||0;h+=hr;p+=hr*g[4];if(g[1]==='F')f=true});
+ if(!h){$('#gv').textContent='–';$('#gm').textContent='أضف مقرراتك لترى معدلك.';return}
+ const v=p/h;$('#gv').textContent=AR(v.toFixed(2));
+ $('#gm').textContent=`${AR(h)} ساعة معتمدة · `+(f?'يوجد مقرر راسب؛ يُحرم صاحبه من مرتبة الشرف.':v>=4.75?'معدل يؤهل لمرتبة الشرف الأولى إذا استمر.':v>=4.25?'معدل يؤهل لمرتبة الشرف الثانية إذا استمر.':'واصل؛ السنة الأولى أسهل وقت لبناء معدلك.');store.set('crs',rows)}
+$('#crs').addEventListener('input',e=>{const r=e.target.closest('.r');if(!r)return;rows[r.dataset.i][e.target.dataset.f]=e.target.value;gpa()});
+$('#crs').addEventListener('click',e=>{if(e.target.classList.contains('x')){rows.splice(e.target.closest('.r').dataset.i,1);drawC()}});
+$('#add').addEventListener('click',()=>{rows.push(['مقرر جديد',3,'A']);drawC()});drawC();
+
+/* numbers */
+const cnt=(el,to,suf='')=>{const st=performance.now(),d=1400;const f=n=>{const p=Math.min(1,(n-st)/d),e=1-Math.pow(1-p,3);el.textContent=AR(Math.round(to*e).toLocaleString('en-US'))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);cnt(e.target,+e.target.dataset.n,e.target.dataset.s||'')}}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
+const SB='https://epojbfudszfwihotbfty.supabase.co',KEY='sb_publishable_Ihe8uZhakjjM88uzc-vMWg_Dsi_iBZ3';
+let vid=null;try{vid=localStorage.getItem('oboor_vid');if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('oboor_vid',vid)}}catch(e){vid='anon-'+Date.now().toString(36)}
+let first=true;try{first=!sessionStorage.getItem('oboor_seen');sessionStorage.setItem('oboor_seen','1')}catch(e){}
+fetch(SB+'/rest/v1/rpc/oboor_hit',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_visitor:vid,p_count:first})})
+ .then(r=>r.ok?r.json():Promise.reject()).then(d=>{const set=()=>{document.querySelectorAll('[data-live]').forEach(b=>cnt(b,+d[b.dataset.live]||0));$('#today').textContent='منها '+AR(d.today||0)+' زيارة اليوم'};
+  const o2=new IntersectionObserver(es=>{if(es[0].isIntersecting){o2.disconnect();set()}},{threshold:.3});o2.observe(document.querySelector('[data-live]'))})
+ .catch(()=>{$('#today').textContent='يعمل العدّاد على الرابط المنشور'});
+}
+</script>
+</body>
+</html>
