@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم — عبور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm operations desk for the program team
+   IDEA: the crossing's control tower — who registered, who crossed, who got a certificate
+   PICTURE: the funnel from names to certificates, drawn as large numbers and bars
+   COLOUR and TYPE: program navy sidebar, white work area, sky and gold accents
+   LAYOUT: tabs across the top, one work area; tables scroll on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fa,#06192a);--ink:light-dark(#0c2f47,#e6f2fa);--soft:light-dark(#587486,#9fb9cb);--sky:#1d93d2;--sky2:light-dark(#e8f5fc,#0c2c44);--navy:#0c3a57;--gold:#c08a2e;--card:light-dark(#fff,#0b2337);--line:light-dark(#dbe8f1,#1c4260);--bad:#d4483d;--ok:#2f9e64}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:Alexandria,sans-serif;line-height:1.3;margin:0 0 .5em}h2{font-size:22px}h3{font-size:17px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--sky);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.o{background:transparent;color:var(--sky);border:1.5px solid var(--sky)}.btn.r{background:var(--bad)}.btn.s{min-height:34px;padding:0 10px;font-size:14px}.btn.g{background:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.in{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+textarea.in{min-height:90px;resize:vertical}
+.lbl{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.muted{color:var(--soft)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#031628,#0c3a57 70%,#12628f)}
+.login form{width:min(400px,100%);background:var(--card);border-radius:22px;padding:30px;box-shadow:0 30px 60px -20px #000a}
+.login .mark{display:flex;align-items:center;gap:10px;margin-bottom:18px}.login svg{width:44px;color:var(--sky)}
+</style>
+<section class="login" id="login">
+ <form id="lf" novalidate>
+  <div class="mark"><svg viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20h38M10 20V4M32 20V4M2 18L10 4Q21 22 32 4L40 18"/></svg><div><h2 style="margin:0">لوحة التحكم</h2><span class="muted">برنامج عبور من الثانوية إلى الجامعة</span></div></div>
+  <label class="lbl" for="lu">اسم المستخدم</label><input class="in" id="lu" autocomplete="username" dir="ltr" value="admin">
+  <label class="lbl" for="lp">كلمة المرور</label><input class="in" id="lp" type="password" autocomplete="current-password" dir="ltr">
+  <div id="le" style="color:var(--bad);min-height:24px;margin:10px 0 4px;font-weight:500"></div>
+  <button class="btn" style="width:100%;min-height:48px">دخول</button>
+  <p style="text-align:center;margin:14px 0 0"><a href="index.html" class="muted">العودة للموقع</a></p>
+ </form>
+</section>
+
+<style>
+#appw{display:none}
+.top{background:#031628;color:#fff;position:sticky;top:0;z-index:10}
+.top .row{display:flex;align-items:center;gap:12px;max-width:1280px;margin:auto;padding:10px 16px}
+.top b{font:800 19px Alexandria}.top .sp{flex:1}.top a,.top button.x{color:#cfe4f1;background:none;border:0;cursor:pointer;font-size:14px;text-decoration:none;padding:6px 10px;border-radius:8px}.top a:hover,.top button.x:hover{background:#ffffff14}
+.tabs{display:flex;gap:4px;max-width:1280px;margin:auto;padding:0 12px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;color:#9cc9e3;padding:10px 16px;font-weight:700;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+main{max-width:1280px;margin:auto;padding:20px 16px 60px}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi b{display:block;font:800 34px/1.2 Alexandria;color:var(--navy)}
+:root:not([data-theme=light]) .kpi:not(.hl) b{color:light-dark(var(--navy),#7fd0f5)}
+[hidden]{display:none!important}
+.kpi span{color:var(--soft);font-size:13.5px}.kpi.hl{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.hl b{color:#f6c77a}.kpi.hl span{color:#cfe4f1}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
+.sw{position:relative;width:58px;height:32px;flex:none}.sw input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}.sw i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{inset-inline-start:30px}
+.sw.sm{width:44px;height:24px;display:inline-block;vertical-align:middle}.sw.sm i::after{top:3px;inset-inline-start:3px;width:18px;height:18px}.sw.sm input:checked+i::after{inset-inline-start:23px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:4px 10px;align-items:center;margin:8px 0}.hb small{font-size:13px}
+.hb .t{display:grid;gap:3px}.hb .t i{display:block;height:9px;border-radius:5px}.hb .n{text-align:left;font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px;direction:ltr}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--soft)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.funnel{display:grid;gap:8px;margin-top:6px}.funnel div{display:grid;grid-template-columns:130px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:14px}
+.funnel span.b{height:22px;border-radius:6px;background:var(--sky)}.funnel b{text-align:left;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{font-size:13px;color:var(--soft);font-weight:700;white-space:nowrap;position:sticky;top:0;background:var(--card)}
+td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.tb .in{max-width:260px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--sky2);color:var(--sky)}.pill.ok{background:#2f9e641a;color:var(--ok)}.pill.bad{background:#d4483d1a;color:var(--bad)}
+.menu{position:relative}.menu>div{display:none;position:absolute;inset-inline-end:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 30px -12px #0005;min-width:190px;padding:6px}
+.menu.open>div{display:block}.menu>div button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14.5px}.menu>div button:hover{background:var(--sky2)}.menu>div button.r{color:var(--bad)}
+.qe{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.qe .r1{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px;align-items:center}@media(max-width:700px){.qe .r1{grid-template-columns:1fr}}
+.qe .r2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.modal{position:fixed;inset:0;background:#031628aa;display:none;place-items:center;z-index:50;padding:16px}.modal.on{display:grid}
+.modal .card{width:min(640px,100%);max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;translate:50% 0;background:#031628;color:#fff;padding:10px 18px;border-radius:12px;z-index:60;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1}
+.ans{max-height:260px;overflow:auto;padding-inline-start:18px;margin:6px 0 0}.ans li{margin-bottom:4px}
+.certprev{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.certprev canvas{width:100%;height:auto;display:block}
+</style>
+<div id="appw">
+<header class="top">
+ <div class="row"><b>لوحة التحكم · عبور</b><span class="sp"></span><a href="index.html" target="_blank">الموقع</a><a href="certificate.html" target="_blank">صفحة الشهادات</a><button class="x" id="logout">خروج</button></div>
+ <nav class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-v="dash">المتابعة</button><button role="tab" aria-selected="false" data-v="stud">الطلاب والأسماء</button><button role="tab" aria-selected="false" data-v="surv">الاستبيانات</button><button role="tab" aria-selected="false" data-v="set">الشهادة والإعدادات</button></nav>
+</header>
+<main>
+ <section class="view on" id="v-dash">
+  <div class="kpis" id="kpis"></div>
+  <div class="card toggle"><div><h3 style="margin:0">الاستبيان البعدي</h3><span class="muted" id="pst">افتحه في نهاية البرنامج ليتمكن الطلاب من الإجابة واستلام شهاداتهم.</span></div>
+   <label class="sw" title="فتح أو إغلاق الاستبيان البعدي"><input type="checkbox" id="postopen" aria-label="فتح الاستبيان البعدي"><i></i></label></div>
+  <div class="g2">
+   <div class="card"><h3>مسار العبور</h3><div class="funnel" id="funnel"></div></div>
+   <div class="card"><h3>حسب المدرسة</h3><div class="scroll"><table><thead><tr><th>المدرسة</th><th>الأسماء</th><th>الحضور</th><th>القبلي</th><th>البعدي</th></tr></thead><tbody id="bysch"></tbody></table></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>أثر البرنامج: متوسط الإجابات من ٥</h3><div class="lg"><span><i style="background:#9fbfd2"></i>قبل البرنامج</span><span><i style="background:var(--sky)"></i>بعده</span></div></div><div id="impact"></div></div>
+  <div class="g2"><div class="card"><h3>إجابات الاستبيان البعدي</h3><div id="postq"></div></div><div class="card"><h3>الإجابات النصية</h3><div id="texts"></div></div></div>
+ </section>
+
+ <section class="view" id="v-stud">
+  <div class="tb">
+   <input class="in" id="sq" placeholder="بحث بالاسم أو البريد" aria-label="بحث">
+   <select class="in" id="sf" style="max-width:190px" aria-label="تصفية"><option value="">الكل</option><option value="none">لم يسجّل بعد</option><option value="att">حاضر</option><option value="pre">أكمل القبلي فقط</option><option value="post">حصل على الشهادة</option><option value="nomail">لم تُرسل شهادته</option></select>
+   <span class="sp" style="flex:1"></span>
+   <label class="btn"><input type="file" id="upf" accept=".docx,.pdf,.xlsx,.xls,.csv,.txt" hidden>رفع قائمة الأسماء</label>
+   <button class="btn o" id="addone">+ إضافة طالب</button><button class="btn o" id="csv">تصدير Excel</button><button class="btn r" id="bdel" hidden>حذف المحدد</button>
+  </div>
+  <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th><input type="checkbox" id="all" aria-label="تحديد الكل"></th><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الجوال</th><th>حاضر</th><th>القبلي</th><th>البعدي</th><th>الشهادة</th><th>البريد</th><th></th></tr></thead><tbody id="st"></tbody></table><p class="muted" id="stc" style="margin:10px 4px"></p></div>
+ </section>
+
+ <section class="view" id="v-surv">
+  <div class="tb"><div style="display:flex;gap:6px" id="skind"><button class="btn" data-k="pre">الاستبيان القبلي</button><button class="btn g" data-k="post">الاستبيان البعدي</button></div><span style="flex:1"></span><button class="btn" id="ssave">حفظ التعديلات</button></div>
+  <p class="muted" id="swarn"></p>
+  <div class="card" style="margin-bottom:12px"><label class="lbl" for="stitle">عنوان الاستبيان</label><input class="in" id="stitle"><label class="lbl" for="sintro">مقدمة الاستبيان</label><textarea class="in" id="sintro"></textarea></div>
+  <div id="qlist"></div>
+  <button class="btn o" id="qadd">+ إضافة سؤال</button>
+ </section>
+
+ <section class="view" id="v-set">
+  <div class="g2" style="margin-top:0">
+   <div class="card">
+    <h3>نص الشهادة</h3>
+    <label class="lbl" for="c_title">عنوان الشهادة</label><input class="in" id="c_title">
+    <label class="lbl" for="c_body">النص قبل الاسم</label><textarea class="in" id="c_body"></textarea>
+    <label class="lbl" for="c_body2">النص بعد الاسم</label><textarea class="in" id="c_body2"></textarea>
+    <label class="lbl" for="c_date">التاريخ في الشهادة <span class="muted">(اتركه فارغاً لاستخدام تاريخ الإصدار الهجري تلقائياً)</span></label><input class="in" id="c_date" placeholder="مثال: أقيم البرنامج يوم الثلاثاء ١٧ جمادى الآخرة ١٤٤٨هـ">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">
+     <div><label class="lbl" for="s1t">التوقيع الأول — الجهة/المنصب</label><input class="in" id="s1t"></div><div><label class="lbl" for="s1n">الاسم</label><input class="in" id="s1n"></div>
+     <div><label class="lbl" for="s2t">التوقيع الثاني — الجهة/المنصب</label><input class="in" id="s2t"></div><div><label class="lbl" for="s2n">الاسم</label><input class="in" id="s2n"></div>
+    </div>
+    <label class="lbl" for="c_sch">المدارس <span class="muted">(مدرسة في كل سطر — تظهر للطالب عند التسجيل)</span></label><textarea class="in" id="c_sch"></textarea>
+    <button class="btn" id="setsave" style="margin-top:14px">حفظ الإعدادات</button>
+   </div>
+   <div>
+    <div class="card"><h3>معاينة الشهادة</h3><div class="certprev"><canvas id="pcv"></canvas></div><p class="muted" style="margin:8px 0 0">معاينة باسم تجريبي. تتحدّث مع الكتابة.</p></div>
+    <div class="card" style="margin-top:16px"><h3>تغيير كلمة المرور</h3>
+     <form id="pwf" novalidate><label class="lbl" for="pw0">كلمة المرور الحالية</label><input class="in" id="pw0" type="password" autocomplete="current-password" dir="ltr">
+     <label class="lbl" for="pw1">كلمة المرور الجديدة <span class="muted">(٨ أحرف على الأقل)</span></label><input class="in" id="pw1" type="password" autocomplete="new-password" dir="ltr">
+     <button class="btn o" style="margin-top:12px">تغيير</button> <span id="pwm" style="font-weight:500"></span></form></div>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mbody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/cert.js"></script>
+<script>
+{
+const SB='https://epojbfudszfwihotbfty.supabase.co',KEY='sb_publishable_Ihe8uZhakjjM88uzc-vMWg_Dsi_iBZ3';
+const $=s=>document.querySelector(s),AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let T=null;try{T=sessionStorage.getItem('oboor_adm')}catch(e){}
+let D=null,kind='pre',draft=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
+ const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(d&&d.message)||'';if(m.includes('AUTH')){logout();throw new Error('انتهت الجلسة، سجّل الدخول من جديد.')}
+  throw new Error(m.includes('BAD_LOGIN')?'اسم المستخدم أو كلمة المرور غير صحيحة.':m.includes('LOCKED')?'محاولات كثيرة خاطئة، انتظر ١٥ دقيقة.':m.includes('DUPLICATE_NAME')?'هذا الاسم موجود مسبقاً.':m.includes('WEAK')?'كلمة المرور قصيرة.':'حدث خطأ: '+m)}return d}
+const A=(fn,args)=>rpc(fn,Object.assign({p_token:T},args||{}));
+
+/* ---------- auth ---------- */
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#le').textContent='';
+ try{T=await rpc('oboor_admin_login',{p_user:$('#lu').value,p_pass:$('#lp').value});try{sessionStorage.setItem('oboor_adm',T)}catch(x){}$('#lp').value='';await boot()}catch(x){$('#le').textContent=x.message}b.disabled=false});
+function logout(){if(T)rpc('oboor_admin_logout',{p_token:T}).catch(()=>{});T=null;try{sessionStorage.removeItem('oboor_adm')}catch(e){}$('#appw').style.display='none';$('#login').style.display='grid'}
+$('#logout').onclick=logout;
+async function boot(){D=await A('oboor_admin_data');$('#login').style.display='none';$('#appw').style.display='block';renderAll()}
+async function reload(){D=await A('oboor_admin_data');renderAll()}
+function renderAll(){dash();studs();if(!draft)survEdit();settingsForm()}
+
+/* ---------- tabs ---------- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='set')prev()});
+
+/* ---------- dashboard ---------- */
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function dash(){
+ const S=D.students,n=S.length,reg=S.filter(s=>s.email).length,att=S.filter(s=>s.attended).length,pre=S.filter(s=>s.pre_at).length,post=S.filter(s=>s.post_at).length,mail=S.filter(s=>s.email_sent_at).length;
+ const v=D.visits||{};
+ $('#kpis').innerHTML=[[n,'الأسماء في القائمة'],[att,'الحضور'],[pre,'أكملوا القبلي'],[post,'أكملوا البعدي',1],[mail,'شهادات أُرسلت بالبريد'],[v.visits||0,'زيارات الموقع']].map(([x,l,h])=>`<div class="kpi${h?' hl':''}"><b>${AR(x)}</b><span>${l}</span></div>`).join('');
+ $('#postopen').checked=!!D.settings.post_open;$('#pst').textContent=D.settings.post_open?'مفتوح الآن — يستطيع من أكمل القبلي الإجابة واستلام شهادته.':'مغلق — افتحه في نهاية البرنامج ليتمكن الطلاب من الإجابة واستلام شهاداتهم.';
+ const mx=Math.max(n,1);$('#funnel').innerHTML=[['في القائمة',n],['سجّلوا ببريدهم',reg],['أكملوا القبلي',pre],['أكملوا البعدي',post],['أُرسلت شهاداتهم',mail]].map(([l,x],i)=>`<div><span>${l}</span><span class="b" style="width:${Math.max(2,x/mx*100)}%;opacity:${1-i*.13}"></span><b>${AR(x)}</b></div>`).join('');
+ const sch={};S.forEach(s=>{const k=s.school||'غير محدد';(sch[k]=sch[k]||[0,0,0,0]);sch[k][0]++;if(s.attended)sch[k][1]++;if(s.pre_at)sch[k][2]++;if(s.post_at)sch[k][3]++});
+ $('#bysch').innerHTML=Object.entries(sch).sort((a,b)=>b[1][0]-a[1][0]).map(([k,a])=>`<tr><td>${esc(k)}</td>${a.map(x=>`<td>${AR(x)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="muted">لا توجد أسماء بعد.</td></tr>';
+ const R={pre:D.responses.filter(r=>r.kind==='pre'),post:D.responses.filter(r=>r.kind==='post')};
+ const vals=(k,id)=>R[k].map(r=>+r.answers[id]).filter(x=>x>=1&&x<=5);
+ const pq=D.surveys.pre.questions.filter(q=>q.type==='likert'||q.type==='stars'),bq=D.surveys.post.questions.filter(q=>q.type==='likert'||q.type==='stars');
+ const pairs=pq.map((q,i)=>[q,bq[i]]).filter(p=>p[1]);
+ const bar=(a,b,lab)=>`<div class="hb"><div class="t"><small>${esc(lab)}</small><i style="width:${a/5*100}%;background:#9fbfd2"></i><i style="width:${b/5*100}%;background:var(--sky)"></i></div><span class="n">${a?a.toFixed(2):'–'} → ${b?b.toFixed(2):'–'}</span></div>`;
+ $('#impact').innerHTML=pairs.length&&(R.pre.length||R.post.length)?pairs.map(([a,b])=>bar(avg(vals('pre',a.id)),avg(vals('post',b.id)),a.text)).join(''):'<p class="muted">تظهر المقارنة بعد وصول إجابات الطلاب.</p>';
+ $('#postq').innerHTML=R.post.length?D.surveys.post.questions.filter(q=>q.type!=='text').map(q=>{
+   if(q.type==='choice'){const c={};R.post.forEach(r=>{const x=r.answers[q.id];if(x)c[x]=(c[x]||0)+1});return `<p style="font-weight:700;margin:12px 0 4px">${esc(q.text)}</p>`+(q.options||[]).map(o=>{const x=c[o]||0;return `<div class="hb"><div class="t"><small>${esc(o)}</small><i style="width:${x/Math.max(R.post.length,1)*100}%;background:var(--gold)"></i></div><span class="n">${x}</span></div>`}).join('')}
+   const a=avg(vals('post',q.id));return `<div class="hb"><div class="t"><small>${esc(q.text)}</small><i style="width:${a/5*100}%;background:var(--sky)"></i></div><span class="n">${a?a.toFixed(2):'–'}/5</span></div>`}).join(''):'<p class="muted">لا توجد إجابات بعد.</p>';
+ const tq=[...D.surveys.pre.questions.filter(q=>q.type==='text').map(q=>['pre',q]),...D.surveys.post.questions.filter(q=>q.type==='text').map(q=>['post',q])];
+ $('#texts').innerHTML=tq.map(([k,q])=>{const xs=R[k].map(r=>r.answers[q.id]).filter(Boolean);return `<details><summary style="cursor:pointer;font-weight:700;padding:6px 0">${esc(q.text)} <span class="pill">${AR(xs.length)}</span></summary><ul class="ans">${xs.map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="muted">لا إجابات</li>'}</ul></details>`}).join('');
+}
+$('#postopen').addEventListener('change',async e=>{try{await A('oboor_admin_settings_save',{p_data:{post_open:e.target.checked}});D.settings.post_open=e.target.checked;dash();toast(e.target.checked?'فُتح الاستبيان البعدي':'أُغلق الاستبيان البعدي')}catch(x){e.target.checked=!e.target.checked;toast(x.message)}});
+
+/* ---------- students ---------- */
+const fmt=t=>t?new Date(t).toLocaleString('ar-SA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const ck=v=>v?`<span class="ck" title="${esc(fmt(v))}">✓</span>`:'<span class="no">—</span>';
+function filtered(){const q=$('#sq').value.trim().toLowerCase(),f=$('#sf').value;return D.students.filter(s=>(!q||s.full_name.toLowerCase().includes(q)||(s.email||'').includes(q))&&(
+ !f||(f==='none'&&!s.email)||(f==='att'&&s.attended)||(f==='pre'&&s.pre_at&&!s.post_at)||(f==='post'&&s.post_at)||(f==='nomail'&&s.post_at&&!s.email_sent_at)))}
+function studs(){const L=filtered();
+ $('#st').innerHTML=L.map(s=>`<tr data-id="${s.id}"><td><input type="checkbox" class="sel" aria-label="تحديد"></td><td><b>${esc(s.full_name)}</b></td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td>
+ <td class="c"><label class="sw sm"><input type="checkbox" class="att" ${s.attended?'checked':''} aria-label="حاضر"><i></i></label></td><td class="c">${ck(s.pre_at)}</td><td class="c">${ck(s.post_at)}</td><td class="c">${s.cert_no?AR(s.cert_no):'<span class="no">—</span>'}</td>
+ <td>${s.email_sent_at?'<span class="pill ok">أُرسلت</span>':s.email_error?`<span class="pill bad" title="${esc(s.email_error)}">تعذّر</span>`:s.post_at?'<span class="pill">لم تُرسل</span>':''}</td>
+ <td><div class="menu"><button class="btn g s mb" aria-label="خيارات">⋯</button><div>
+  <button data-a="edit">تعديل البيانات</button>${s.post_at?'<button data-a="view">عرض الشهادة</button><button data-a="send">إرسال الشهادة بالبريد</button>':''}
+  ${s.pre_at?'<button data-a="rpre">تصفير الاستبيانين</button>':''}${s.post_at?'<button data-a="rpost">تصفير البعدي فقط</button>':''}${s.email?'<button data-a="rmail">فك ربط البريد</button>':''}<button data-a="del" class="r">حذف الطالب</button></div></div></td></tr>`).join('')||'<tr><td colspan="11" class="muted" style="padding:20px">لا توجد أسماء. ارفع قائمة الأسماء من زر «رفع قائمة الأسماء».</td></tr>';
+ $('#stc').textContent=`يعرض ${AR(L.length)} من ${AR(D.students.length)}`;$('#all').checked=false;$('#bdel').hidden=true}
+$('#sq').addEventListener('input',studs);$('#sf').addEventListener('change',studs);
+$('#all').addEventListener('change',e=>{document.querySelectorAll('.sel').forEach(c=>c.checked=e.target.checked);$('#bdel').hidden=!e.target.checked});
+$('#st').addEventListener('change',async e=>{if(e.target.classList.contains('sel')){$('#bdel').hidden=!document.querySelector('.sel:checked');return}
+ if(e.target.classList.contains('att')){const s=D.students.find(x=>x.id===e.target.closest('tr').dataset.id);try{await A('oboor_admin_student_save',{p_id:s.id,p_name:s.full_name,p_school:s.school,p_phone:s.phone,p_email:s.email,p_attended:e.target.checked});s.attended=e.target.checked;dash();toast('تم تحديث الحضور')}catch(x){toast(x.message)}}});
+document.addEventListener('click',e=>{const mb=e.target.closest('.mb');document.querySelectorAll('.menu.open').forEach(m=>{if(!mb||m!==mb.parentElement)m.classList.remove('open')});if(mb)mb.parentElement.classList.toggle('open')});
+$('#st').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=D.students.find(x=>x.id===b.closest('tr').dataset.id);b.closest('.menu').classList.remove('open');
+ const a=b.dataset.a;
+ if(a==='edit')return editStudent(s);
+ if(a==='view')return window.open('certificate.html?c='+s.id,'_blank');
+ if(a==='send')return sendCert(s);
+ const Q={rpre:['تصفير الاستبيانين',`سيُحذف استبيانا «${s.full_name}» القبلي والبعدي وشهادته، ويعيدهما من جديد.`,'pre'],rpost:['تصفير البعدي',`سيُحذف استبيان «${s.full_name}» البعدي وشهادته.`,'post'],rmail:['فك ربط البريد',`سيتمكن «${s.full_name}» من التسجيل ببريد جديد.`,'email'],del:['حذف الطالب',`سيُحذف «${s.full_name}» وكل إجاباته نهائياً.`,null]}[a];
+ if(await ask(Q[0],Q[1],a==='del'?'حذف':'تأكيد')){try{if(a==='del')await A('oboor_admin_student_delete',{p_ids:[s.id]});else await A('oboor_admin_reset',{p_id:s.id,p_kind:Q[2]});await reload();toast('تم')}catch(x){toast(x.message)}}});
+$('#bdel').onclick=async()=>{const ids=[...document.querySelectorAll('.sel:checked')].map(c=>c.closest('tr').dataset.id);if(!ids.length)return;
+ if(await ask('حذف المحدد',`سيُحذف ${AR(ids.length)} طالب وكل إجاباتهم نهائياً.`,'حذف')){try{await A('oboor_admin_student_delete',{p_ids:ids});await reload();toast('تم الحذف')}catch(x){toast(x.message)}}};
+
+/* modal helpers */
+function modal(html){$('#mbody').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbody').querySelector('input,textarea,select,button');if(f)f.focus()}
+function close(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function ask(t,m,ok){return new Promise(res=>{modal(`<h3>${esc(t)}</h3><p>${esc(m)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn g" data-close id="mn">إلغاء</button><button class="btn ${ok==='حذف'?'r':''}" id="my">${esc(ok)}</button></div>`);
+ $('#my').onclick=()=>{close();res(true)};$('#mn').onclick=()=>{close();res(false)}})}
+function editStudent(s){s=s||{};const sc=D.settings.schools||[];
+ modal(`<h3>${s.id?'تعديل بيانات الطالب':'إضافة طالب'}</h3><form id="ef" novalidate><label class="lbl" for="e1">الاسم الثلاثي</label><input class="in" id="e1" value="${esc(s.full_name||'')}" required>
+ <label class="lbl" for="e2">المدرسة</label><select class="in" id="e2"><option value="">—</option>${sc.map(x=>`<option ${x===s.school?'selected':''}>${esc(x)}</option>`).join('')}${s.school&&!sc.includes(s.school)?`<option selected>${esc(s.school)}</option>`:''}</select>
+ <label class="lbl" for="e3">البريد الإلكتروني</label><input class="in" id="e3" dir="ltr" value="${esc(s.email||'')}"><label class="lbl" for="e4">الجوال</label><input class="in" id="e4" dir="ltr" value="${esc(s.phone||'')}">
+ <p id="ee" style="color:var(--bad)"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" data-close>إلغاء</button><button class="btn">حفظ</button></div></form>`);
+ $('#ef').onsubmit=async e=>{e.preventDefault();if(!$('#e1').value.trim()){$('#ee').textContent='اكتب الاسم.';return}
+  try{await A('oboor_admin_student_save',{p_id:s.id||null,p_name:$('#e1').value,p_school:$('#e2').value,p_phone:$('#e4').value,p_email:$('#e3').value,p_attended:s.attended||false});close();await reload();toast('تم الحفظ')}catch(x){$('#ee').textContent=x.message}}}
+$('#addone').onclick=()=>editStudent(null);
+
+async function sendCert(s){toast('جارٍ تجهيز الشهادة وإرسالها…');try{await OboorCert.ready();const cv=document.createElement('canvas');OboorCert.draw(cv,{name:s.full_name,cert_no:s.cert_no,issued_at:s.post_at,settings:D.settings});
+ const r=await fetch(`${SB}/functions/v1/oboor-send-cert`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({id:s.id,token:T,png:cv.toDataURL('image/png')})});const j=await r.json().catch(()=>({}));
+ toast(j.ok?'أُرسلت الشهادة إلى '+s.email:j.reason==='EMAIL_NOT_CONFIGURED'?'البريد غير مُفعّل بعد — أضف بيانات Gmail في Supabase.':'تعذّر الإرسال، راجع البريد الإلكتروني للطالب.');await reload()}catch(x){toast('تعذّر الإرسال')}}
+
+/* ---------- upload names ---------- */
+const loaded={};function loadJs(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete loaded[src];no(new Error('تعذّر تحميل أداة القراءة، تحقق من الاتصال.'))};document.head.appendChild(s)}))}
+async function readNames(file){const ext=file.name.split('.').pop().toLowerCase();let text='';
+ if(ext==='docx'){await loadJs('https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js');text=(await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value}
+ else if(ext==='pdf'){await loadJs('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');const pj=window.pdfjsLib;pj.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const doc=await pj.getDocument({data:await file.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await (await doc.getPage(p)).getTextContent();const rows={};
+   c.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]/3)*3;(rows[y]=rows[y]||[]).push({x:it.transform[4],w:it.width||0,s:it.str,h:Math.abs(it.transform[0])||10})});
+   Object.keys(rows).sort((a,b)=>b-a).forEach(y=>{const it=rows[y].sort((a,b)=>b.x-a.x);let cur=it[0].s;
+    for(let i=1;i<it.length;i++){const gap=it[i-1].x-(it[i].x+it[i].w);if(gap>it[i].h*1.5){text+=cur.trim()+'\n';cur=it[i].s}else cur+=(gap>1?' ':'')+it[i].s}text+=cur.trim()+'\n'})}}
+ else if(ext==='xlsx'||ext==='xls'){await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');const wb=window.XLSX.read(await file.arrayBuffer());wb.SheetNames.forEach(n=>{window.XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1}).forEach(r=>{const cell=(r||[]).map(x=>String(x??'').trim()).filter(x=>/[؀-ۿ]/.test(x)).sort((a,b)=>b.split(' ').length-a.split(' ').length)[0];if(cell)text+=cell+'\n'})})}
+ else text=await file.text();
+ const skip=/^(م|الاسم|اسم الطالب|الاسم الثلاثي|الأسماء|اسماء الطلاب|أسماء الطلاب|رقم|الرقم|المدرسة|الصف|ملاحظات)$/;
+ const out=[];const seen=new Set();
+ text.split(/\r?\n|\t/).forEach(l=>{l=l.replace(/^[\s0-9٠-٩.\-)(:،,_*•|]+/,'').replace(/[|]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!l||skip.test(l)||!/[؀-ۿ]/.test(l)||l.split(' ').length<2||l.length>70)return;
+  if(/^(ثانوية|ثانويه|مدرسة|مدرسه|متوسطة|ابتدائية|مدارس)\s/.test(l)||(D.settings.schools||[]).includes(l)||/(برنامج|قائمة|كشف|أسماء|اسماء)/.test(l))return;const k=l.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');if(seen.has(k))return;seen.add(k);out.push(l)});
+ return out}
+$('#upf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('جارٍ قراءة الملف…');
+ let names=[];try{names=await readNames(f)}catch(x){toast(x.message||'تعذّرت قراءة الملف');return}
+ const sc=D.settings.schools||[];
+ modal(`<h3>مراجعة الأسماء قبل الإضافة</h3><p class="muted">قرأنا <b>${AR(names.length)}</b> اسماً من «${esc(f.name)}». راجعها وعدّل أو احذف أي سطر ليس اسماً (اسم في كل سطر).</p>
+ <textarea class="in" id="nlist" style="min-height:300px">${esc(names.join('\n'))}</textarea>
+ <label class="lbl" for="nsch">المدرسة لهذه الأسماء <span class="muted">(اختياري)</span></label><select class="in" id="nsch"><option value="">— بدون —</option>${sc.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn g" data-close>إلغاء</button><button class="btn" id="nimp">إضافة الأسماء</button></div>`);
+ $('#nimp').onclick=async ev=>{const L=$('#nlist').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return;ev.target.disabled=true;
+  try{const r=await A('oboor_admin_import',{p_names:L,p_school:$('#nsch').value});close();await reload();toast(`أُضيف ${AR(r.added)} اسم`+(r.skipped?` · ${AR(r.skipped)} مكرر تم تجاهله`:''))}catch(x){toast(x.message);ev.target.disabled=false}}});
+
+/* ---------- export ---------- */
+$('#csv').onclick=()=>{const qs=[...D.surveys.pre.questions.map(q=>['pre',q]),...D.surveys.post.questions.map(q=>['post',q])];
+ const R={};D.responses.forEach(r=>{R[r.student_id+r.kind]=r.answers});
+ const LBL={5:'موافق بشدة',4:'موافق',3:'محايد',2:'غير موافق',1:'غير موافق إطلاقاً'};
+ const head=['الاسم','المدرسة','البريد','الجوال','حاضر','أكمل القبلي','أكمل البعدي','رقم الشهادة','أُرسلت بالبريد',...qs.map(([k,q])=>(k==='pre'?'قبلي: ':'بعدي: ')+q.text)];
+ const rows=D.students.map(s=>[s.full_name,s.school||'',s.email||'',s.phone||'',s.attended?'نعم':'',s.pre_at?'نعم':'',s.post_at?'نعم':'',s.cert_no||'',s.email_sent_at?'نعم':'',...qs.map(([k,q])=>{const v=(R[s.id+k]||{})[q.id]||'';return q.type==='likert'&&v?LBL[v]:q.type==='stars'&&v?v+' من 5':v})]);
+ const c=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='﻿'+[head,...rows].map(r=>r.map(c).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='عبور-الطلاب-والاستبيانات.csv';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)};
+
+/* ---------- survey editor ---------- */
+const TY={likert:'مقياس موافقة (٥)',stars:'تقييم بالنجوم',choice:'اختيار من متعدد',text:'إجابة نصية'};
+function survEdit(){const s=D.surveys[kind];draft={title:s.title||'',intro:s.intro||'',questions:JSON.parse(JSON.stringify(s.questions||[]))};drawQ()}
+function drawQ(){$('#stitle').value=draft.title;$('#sintro').value=draft.intro;
+ [...$('#skind').children].forEach(b=>b.className='btn'+(b.dataset.k===kind?'':' g'));
+ const n=D.responses.filter(r=>r.kind===kind).length;$('#swarn').textContent=n?`تنبيه: أجاب ${AR(n)} طالب على هذا الاستبيان. تعديل نص سؤال لا يمس إجاباتهم، لكن حذف سؤال يُخفي إجاباته من التقارير.`:'';
+ $('#qlist').innerHTML=draft.questions.map((q,i)=>`<div class="qe" data-i="${i}"><div class="r1"><select class="in" data-f="type" aria-label="نوع السؤال">${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${q.type===k?'selected':''}>${v}</option>`).join('')}</select>
+  <input class="in" data-f="text" value="${esc(q.text)}" placeholder="نص السؤال" aria-label="نص السؤال">
+  <div style="display:flex;gap:4px"><button class="btn g s" data-m="-1" aria-label="أعلى">↑</button><button class="btn g s" data-m="1" aria-label="أسفل">↓</button><button class="btn g s" data-d aria-label="حذف" style="color:var(--bad)">✕</button></div></div>
+  ${q.type==='choice'?`<textarea class="in" data-f="options" style="margin-top:8px;min-height:70px" placeholder="خيار في كل سطر" aria-label="الخيارات">${esc((q.options||[]).join('\n'))}</textarea>`:''}
+  <div class="r2"><label><input type="checkbox" data-f="required" ${q.required?'checked':''}> سؤال إلزامي</label></div></div>`).join('')}
+$('#skind').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.k===kind)return;kind=b.dataset.k;survEdit()});
+$('#stitle').oninput=e=>draft.title=e.target.value;$('#sintro').oninput=e=>draft.intro=e.target.value;
+$('#qlist').addEventListener('input',e=>{const q=draft.questions[e.target.closest('.qe').dataset.i],f=e.target.dataset.f;if(!f)return;
+ if(f==='required')q.required=e.target.checked;else if(f==='options')q.options=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);else if(f==='type'){q.type=e.target.value;if(q.type==='choice'&&!q.options)q.options=['نعم','لا'];drawQ()}else q[f]=e.target.value});
+$('#qlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.qe').dataset.i,Q=draft.questions;
+ if(b.dataset.m){const j=i+ +b.dataset.m;if(j<0||j>=Q.length)return;[Q[i],Q[j]]=[Q[j],Q[i]]}else if(b.hasAttribute('data-d'))Q.splice(i,1);drawQ()});
+$('#qadd').onclick=()=>{draft.questions.push({id:kind[0]+Date.now().toString(36),type:'likert',text:'',required:true});drawQ();const l=$('#qlist').lastElementChild;l.querySelector('[data-f=text]').focus();l.scrollIntoView({block:'center'})};
+$('#ssave').onclick=async e=>{if(draft.questions.some(q=>!q.text.trim())){toast('اكتب نص كل سؤال أولاً');return}
+ if(draft.questions.some(q=>q.type==='choice'&&(!q.options||q.options.length<2))){toast('أسئلة الاختيار تحتاج خيارين على الأقل');return}
+ e.target.disabled=true;try{await A('oboor_admin_survey_save',{p_kind:kind,p_title:draft.title,p_intro:draft.intro,p_questions:draft.questions});D.surveys[kind]=JSON.parse(JSON.stringify(draft));toast('حُفظ الاستبيان')}catch(x){toast(x.message)}e.target.disabled=false};
+
+/* ---------- settings ---------- */
+const SF=[['c_title','cert_title'],['c_body','cert_body'],['c_body2','cert_body2'],['c_date','cert_date'],['s1t','sign1_title'],['s1n','sign1_name'],['s2t','sign2_title'],['s2n','sign2_name']];
+function settingsForm(){SF.forEach(([i,k])=>$('#'+i).value=D.settings[k]||'');$('#c_sch').value=(D.settings.schools||[]).join('\n')}
+function formSettings(){const o={};SF.forEach(([i,k])=>o[k]=$('#'+i).value.trim());o.schools=$('#c_sch').value.split('\n').map(x=>x.trim()).filter(Boolean);return o}
+let pt;async function prev(){await OboorCert.ready();OboorCert.draw($('#pcv'),{name:'محمد بن عبدالله المثال',cert_no:1001,issued_at:new Date().toISOString(),settings:formSettings()})}
+document.querySelectorAll('#v-set .in').forEach(i=>i.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prev,250)}));
+$('#setsave').onclick=async e=>{e.target.disabled=true;try{const o=formSettings();await A('oboor_admin_settings_save',{p_data:o});Object.assign(D.settings,o);toast('حُفظت الإعدادات')}catch(x){toast(x.message)}e.target.disabled=false};
+$('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm');try{await A('oboor_admin_password',{p_old:$('#pw0').value,p_new:$('#pw1').value});m.style.color='var(--ok)';m.textContent='تم تغيير كلمة المرور';$('#pw0').value=$('#pw1').value=''}catch(x){m.style.color='var(--bad)';m.textContent=x.message}});
+
+if(T)boot().catch(()=>logout());
+}
+</script>
+</body>
+</html>
