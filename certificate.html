@@ -185,7 +185,7 @@ async function showCert(id,justDone){
  app.innerHTML=`${me&&me.id===id?whoBar():''}${justDone?'<div class="center"><div class="big">مبروك! صدرت شهادتك 🎓</div></div>':''}
   <div class="certbox"><canvas id="cv" aria-label="شهادة حضور ${esc(d.name)}"></canvas></div>
   <div id="mail"></div><div class="acts"><button class="btn" id="dpdf">تحميل PDF</button><button class="btn o" id="dpng">تحميل صورة</button><a class="btn o" href="index.html">العودة للموقع</a></div>`;
- bindOut();await OboorCert.ready();const cv=$('#cv');OboorCert.draw(cv,d);
+ bindOut();await OboorCert.ready(d.settings);const cv=$('#cv');OboorCert.draw(cv,d);
  const fname='شهادة-عبور-'+d.cert_no;
  const dl=(blob,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
  $('#dpng').onclick=()=>cv.toBlob(b=>dl(b,fname+'.png'),'image/png');

@@ -4,7 +4,9 @@ const W=2000,H=1414;
 const logoSrc={qu:'assets/qu.webp',ahliya:'assets/ahliya.webp',hrsd:'assets/hrsd.webp'};
 const logos={};
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
-async function ready(){
+const sigs={};
+async function ready(st){
+  st=st||{};await Promise.all(['sign1_img','sign2_img','stamp_img'].map(async k=>{const v=st[k];if(v&&!sigs[v])sigs[v]=await loadImg(v)}));
   await Promise.all(Object.entries(logoSrc).map(async([k,v])=>{if(!logos[k])logos[k]=await loadImg(v)}));
   try{await Promise.all(['800 96px Alexandria','700 40px Alexandria','400 40px "IBM Plex Sans Arabic"','700 36px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)))}catch(e){}
 }
@@ -46,15 +48,19 @@ function draw(cv,data){
   wrap(c,st.cert_body2||'',1500).forEach(l=>{c.fillText(l,W/2,y);y+=64});
   // date
   const dt=st.cert_date||(data.issued_at?'صدرت بتاريخ '+hijri(new Date(data.issued_at)):'');
-  if(dt){c.fillStyle='#4a6577';c.font='500 34px "IBM Plex Sans Arabic", sans-serif';c.fillText(dt,W/2,y+12)}
-  // signatures
-  [[1480,st.sign1_title,st.sign1_name],[520,st.sign2_title,st.sign2_name]].forEach(([x,t,n])=>{if(!t&&!n)return;
-    c.fillStyle='#0c3a57';c.font='700 36px "IBM Plex Sans Arabic", sans-serif';c.fillText(t||'',x,1150);
-    if(n){c.fillStyle='#2b4a5e';c.font='400 34px "IBM Plex Sans Arabic", sans-serif';c.fillText(n,x,1205)}
-    c.strokeStyle='#9fbfd2';c.lineWidth=2;c.beginPath();c.moveTo(x-200,1245);c.lineTo(x+200,1245);c.stroke()});
+  const B=Math.min(1100,Math.max(1050,y+40));
+  // signatures: title, name, then the signature image above the line
+  const S=[[st.sign1_title,st.sign1_name,st.sign1_img],[st.sign2_title,st.sign2_name,st.sign2_img]].filter(s=>s[0]||s[1]||s[2]);
+  const xs=S.length===1?[W/2]:[1480,520];
+  S.forEach(([t,n,img],i)=>{const x=xs[i];
+    if(t){c.fillStyle='#0c3a57';c.font='700 36px "IBM Plex Sans Arabic", sans-serif';c.fillText(t,x,B)}
+    if(n){c.fillStyle='#2b4a5e';c.font='500 36px "IBM Plex Sans Arabic", sans-serif';c.fillText(n,x,B+48)}
+    const im=img&&sigs[img];if(im){const h=Math.min(95,im.height),w=im.width*h/im.height,mw=Math.min(w,380),mh=h*mw/w;c.drawImage(im,x-mw/2,B+150-mh,mw,mh)}
+    c.strokeStyle='#9fbfd2';c.lineWidth=2;c.beginPath();c.moveTo(x-200,B+155);c.lineTo(x+200,B+155);c.stroke()});
+  const sp=st.stamp_img&&sigs[st.stamp_img];if(sp){const s=Math.min(190,sp.height),w=sp.width*s/sp.height,cx=S.length===1?W/2-360:W/2,cy=B+75;c.save();c.translate(cx,cy);c.rotate(-0.12);c.globalAlpha=.9;c.drawImage(sp,-w/2,-s/2,w,s);c.restore()}
   // number
   c.textAlign='center';c.fillStyle='#4a6577';c.font='500 28px "IBM Plex Sans Arabic", sans-serif';
-  if(data.cert_no)c.fillText('رقم الشهادة: '+AR(data.cert_no),W/2,1320);
+  c.fillText([data.cert_no?'رقم الشهادة: '+AR(data.cert_no):'',dt].filter(Boolean).join('   ·   '),W/2,1320);
 }
 window.OboorCert={ready,draw,W,H};
 })();

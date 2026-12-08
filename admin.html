@@ -141,8 +141,12 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
     <label class="lbl" for="c_date">التاريخ في الشهادة <span class="muted">(اتركه فارغاً لاستخدام تاريخ الإصدار الهجري تلقائياً)</span></label><input class="in" id="c_date" placeholder="مثال: أقيم البرنامج يوم الثلاثاء ١٧ جمادى الآخرة ١٤٤٨هـ">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">
      <div><label class="lbl" for="s1t">التوقيع الأول — الجهة/المنصب</label><input class="in" id="s1t"></div><div><label class="lbl" for="s1n">الاسم</label><input class="in" id="s1n"></div>
+     <div style="grid-column:1/-1"><span class="lbl">صورة التوقيع الأول</span><div class="sigrow" data-k="sign1_img"></div></div>
      <div><label class="lbl" for="s2t">التوقيع الثاني — الجهة/المنصب</label><input class="in" id="s2t"></div><div><label class="lbl" for="s2n">الاسم</label><input class="in" id="s2n"></div>
+     <div style="grid-column:1/-1"><span class="lbl">صورة التوقيع الثاني</span><div class="sigrow" data-k="sign2_img"></div></div>
+     <div style="grid-column:1/-1"><span class="lbl">ختم الجهة</span><div class="sigrow" data-k="stamp_img"></div></div>
     </div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">صورة التوقيع: صوّر التوقيع بقلم أزرق أو أسود على ورقة بيضاء، وتُزال الخلفية البيضاء تلقائياً. اترك التوقيع الثاني فارغاً ليظهر توقيع واحد في المنتصف.</p>
     <label class="lbl" for="c_sch">المدارس <span class="muted">(مدرسة في كل سطر — تظهر للطالب عند التسجيل)</span></label><textarea class="in" id="c_sch"></textarea>
     <button class="btn" id="setsave" style="margin-top:14px">حفظ الإعدادات</button>
    </div>
@@ -275,7 +279,7 @@ function editStudent(s){s=s||{};const sc=D.settings.schools||[];
   try{await A('oboor_admin_student_save',{p_id:s.id||null,p_name:$('#e1').value,p_school:$('#e2').value,p_phone:$('#e4').value,p_email:$('#e3').value,p_attended:s.attended||false});close();await reload();toast('تم الحفظ')}catch(x){$('#ee').textContent=x.message}}}
 $('#addone').onclick=()=>editStudent(null);
 
-async function sendCert(s){toast('جارٍ تجهيز الشهادة وإرسالها…');try{await OboorCert.ready();const cv=document.createElement('canvas');OboorCert.draw(cv,{name:s.full_name,cert_no:s.cert_no,issued_at:s.post_at,settings:D.settings});
+async function sendCert(s){toast('جارٍ تجهيز الشهادة وإرسالها…');try{await OboorCert.ready(D.settings);const cv=document.createElement('canvas');OboorCert.draw(cv,{name:s.full_name,cert_no:s.cert_no,issued_at:s.post_at,settings:D.settings});
  const r=await fetch(`${SB}/functions/v1/oboor-send-cert`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({id:s.id,token:T,png:cv.toDataURL('image/png')})});const j=await r.json().catch(()=>({}));
  toast(j.ok?'أُرسلت الشهادة إلى '+s.email:j.reason==='EMAIL_NOT_CONFIGURED'?'البريد غير مُفعّل بعد — أضف بيانات Gmail في Supabase.':'تعذّر الإرسال، راجع البريد الإلكتروني للطالب.');await reload()}catch(x){toast('تعذّر الإرسال')}}
 
@@ -339,9 +343,20 @@ $('#ssave').onclick=async e=>{if(draft.questions.some(q=>!q.text.trim())){toast(
 
 /* ---------- settings ---------- */
 const SF=[['c_title','cert_title'],['c_body','cert_body'],['c_body2','cert_body2'],['c_date','cert_date'],['s1t','sign1_title'],['s1n','sign1_name'],['s2t','sign2_title'],['s2n','sign2_name']];
-function settingsForm(){SF.forEach(([i,k])=>$('#'+i).value=D.settings[k]||'');$('#c_sch').value=(D.settings.schools||[]).join('\n')}
-function formSettings(){const o={};SF.forEach(([i,k])=>o[k]=$('#'+i).value.trim());o.schools=$('#c_sch').value.split('\n').map(x=>x.trim()).filter(Boolean);return o}
-let pt;async function prev(){await OboorCert.ready();OboorCert.draw($('#pcv'),{name:'محمد بن عبدالله المثال',cert_no:1001,issued_at:new Date().toISOString(),settings:formSettings()})}
+const SIG={};
+function sigUI(){document.querySelectorAll('.sigrow').forEach(r=>{const k=r.dataset.k,v=SIG[k];
+ r.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${v?`<img src="${v}" alt="التوقيع" style="height:56px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">`:'<span class="muted">لا توجد صورة</span>'}
+  <label class="btn o s">${v?'تغيير':'رفع صورة'}<input type="file" accept="image/*" hidden></label>${v?'<button type="button" class="btn g s" data-rm>إزالة</button>':''}</div>`;
+ r.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)sigFile(f,k)};const rm=r.querySelector('[data-rm]');if(rm)rm.onclick=()=>{SIG[k]='';sigUI();prev()}})}
+function sigFile(f,k){const im=new Image();im.onload=()=>{const sc=Math.min(1,600/im.width,220/im.height),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+ const x=cv.getContext('2d');x.drawImage(im,0,0,cv.width,cv.height);const d=x.getImageData(0,0,cv.width,cv.height),p=d.data;
+ for(let i=0;i<p.length;i+=4){const l=(p[i]+p[i+1]+p[i+2])/3;if(l>200)p[i+3]=0;else if(l>150)p[i+3]=Math.round((200-l)/50*255)}
+ x.putImageData(d,0,0);let mnx=cv.width,mny=cv.height,mxx=0,mxy=0;for(let y=0;y<cv.height;y++)for(let xx=0;xx<cv.width;xx++)if(p[(y*cv.width+xx)*4+3]>20){mnx=Math.min(mnx,xx);mny=Math.min(mny,y);mxx=Math.max(mxx,xx);mxy=Math.max(mxy,y)}
+ let out=cv;if(mxx>mnx&&mxy>mny){out=document.createElement('canvas');out.width=mxx-mnx+8;out.height=mxy-mny+8;out.getContext('2d').drawImage(cv,mnx-4,mny-4,out.width,out.height,0,0,out.width,out.height)}
+ SIG[k]=out.toDataURL('image/png');URL.revokeObjectURL(im.src);sigUI();prev();toast('أُضيفت صورة التوقيع — اضغط «حفظ الإعدادات»')};im.src=URL.createObjectURL(f)}
+function settingsForm(){SF.forEach(([i,k])=>$('#'+i).value=D.settings[k]||'');$('#c_sch').value=(D.settings.schools||[]).join('\n');SIG.sign1_img=D.settings.sign1_img||'';SIG.sign2_img=D.settings.sign2_img||'';SIG.stamp_img=D.settings.stamp_img||'';sigUI()}
+function formSettings(){const o={};SF.forEach(([i,k])=>o[k]=$('#'+i).value.trim());o.schools=$('#c_sch').value.split('\n').map(x=>x.trim()).filter(Boolean);o.sign1_img=SIG.sign1_img||'';o.sign2_img=SIG.sign2_img||'';o.stamp_img=SIG.stamp_img||'';return o}
+let pt;async function prev(){await OboorCert.ready(formSettings());OboorCert.draw($('#pcv'),{name:'محمد بن عبدالله المثال',cert_no:1001,issued_at:new Date().toISOString(),settings:formSettings()})}
 document.querySelectorAll('#v-set .in').forEach(i=>i.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prev,250)}));
 $('#setsave').onclick=async e=>{e.target.disabled=true;try{const o=formSettings();await A('oboor_admin_settings_save',{p_data:o});Object.assign(D.settings,o);toast('حُفظت الإعدادات')}catch(x){toast(x.message)}e.target.disabled=false};
 
