@@ -66,7 +66,7 @@ input,select,button{font:inherit;font-size:16px}
   <nav class="main" id="mainnav" aria-label="القائمة الرئيسية">
    <a href="#about">عن البرنامج</a>
    <div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="nav">محطات العبور <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1.5 5 5 5-5"/></svg></button>
-    <div class="panel" id="nav"><a href="#why"><b>١</b>أهمية تحديد التخصص</a><a href="#triangle"><b>٢</b>مثلث الاختيار الذكي</a><a href="#weighted"><b>٣</b>النسبة الموزونة</a><a href="#compare"><b>٤</b>المدرسة والجامعة</a><a href="#wishes"><b>٥</b>ترتيب الرغبات</a><a href="#rules"><b>٦</b>الأنظمة واللوائح</a><a href="#skills"><b>٧</b>مهارات الطالب الجامعي</a><a href="#gpa"><b>٨</b>المعدل الجامعي</a><a href="#advisor"><b>٩</b>الإرشاد الأكاديمي</a><a href="#mistakes"><b>١٠</b>أخطاء السنة الأولى</a><a href="#balance"><b>١١</b>المسؤولية والأولويات</a></div></div>
+    <div class="panel" id="nav"><a href="#why"><b>١</b>أهمية تحديد التخصص</a><a href="#triangle"><b>٢</b>مثلث الاختيار الذكي</a><a href="#weighted"><b>٣</b>النسبة الموزونة</a><a href="#compare"><b>٤</b>المدرسة والجامعة</a><a href="#wishes"><b>٥</b>ترتيب الرغبات</a><a href="#rules"><b>٦</b>الأنظمة واللوائح</a><a href="#skills"><b>٧</b>مهارات الطالب الجامعي</a><a href="#gpa"><b>٨</b>المعدل الجامعي</a><a href="#advisor"><b>٩</b>الإرشاد الأكاديمي</a><a href="#mistakes"><b>١٠</b>أخطاء السنة الأولى</a><a href="#balance"><b>١١</b>المسؤولية والأولويات</a><a href="#post"><b>١٢</b>الاستبيان البعدي</a></div></div>
    <a href="#tour">جولة في الجامعة</a>
    <a href="#numbers">لغة الأرقام</a>
   </nav>
@@ -89,6 +89,18 @@ input,select,button{font:inherit;font-size:16px}
 .hero .lead{color:#cfe4f1;margin-inline:auto}.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px 0 10px}
 .hero .btn.o{color:#fff}
 </style>
+<style>
+.stepper{position:fixed;z-index:25;inset-inline-end:18px;bottom:18px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:#031628e6;backdrop-filter:blur(8px);color:#fff;box-shadow:0 14px 30px -12px #000a;border:1px solid #ffffff1f}
+.stepper button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff14;color:#fff;cursor:pointer;display:grid;place-items:center}
+.stepper button:hover{background:var(--sky)}.stepper button.nx{background:var(--sky)}.stepper button:disabled{opacity:.35;cursor:default;background:#ffffff14}
+.stepper span{min-width:64px;text-align:center;font:700 14px Alexandria;font-variant-numeric:tabular-nums}.stepper small{display:block;font:500 11px "IBM Plex Sans Arabic";color:#9cc9e3;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#9cc9e3;font-size:13.5px}.keys kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px solid #ffffff44;border-bottom-width:3px;border-radius:7px;font:700 13px Alexandria;color:#fff}
+@media(min-width:900px) and (min-height:640px){html{scroll-snap-type:y proximity}main>section,body>section{scroll-snap-align:start}
+ .band,.end{min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center}.band>.in{width:100%}}
+@media(max-width:899px){.keys{display:none}}
+@media(max-width:600px){.stepper{bottom:12px;inset-inline-end:12px}.stepper small{display:none}.stepper button{width:42px;height:42px}}
+</style>
+<nav class="stepper" aria-label="التنقل بين المحطات"><button type="button" id="sprev" aria-label="المحطة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button><span id="spos">١ / ١٦<small></small></span><button type="button" class="nx" id="snext" aria-label="المحطة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></nav>
 <section class="hero" id="home">
  <svg class="scene" viewBox="0 400 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
  <defs>
@@ -137,6 +149,7 @@ input,select,button{font:inherit;font-size:16px}
   <div class="sub">من الثانوية إلى الجامعة</div>
   <p class="lead">برنامج توجيهي نوعي يهيّئ طلاب المرحلة الثانوية للانتقال الأكاديمي والمهني، ببناء الوعي الذاتي وتعزيز الجاهزية الذهنية لاتخاذ قرارات مستقبلية واعية.</p>
   <div class="acts"><a class="btn" href="certificate.html">سجّل حضورك واحصل على شهادتك</a><a class="btn o" href="#why">ابدأ العبور</a></div>
+  <div class="keys">تنقّل بين المحطات بالأسهم <kbd>↓</kbd><kbd>↑</kbd></div>
  </div>
  <div class="spacer"></div>
 </section>
@@ -433,7 +446,7 @@ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:1
 </div></section>
 
 <section class="band" id="balance" style="background:var(--sky2)"><div class="in">
- <span class="tag" style="background:var(--card)">المحطة الأخيرة</span>
+ <span class="tag" style="background:var(--card)">المحطة الحادية عشرة</span>
  <h2>الوعي بالمسؤولية وإدارة الأولويات</h2>
  <div class="grid" style="margin-top:22px">
   <div class="card"><h3>المسؤولية وحرية القرار</h3><p style="margin:0">الانتقال للجامعة يجعلك المسؤول الأول عن وقتك وقراراتك، والحرية هنا سلاح ذو حدين.</p></div>
@@ -475,18 +488,49 @@ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:1
 </div></section>
 
 <style>
-.end{position:relative;min-height:440px;display:grid;place-items:end center;text-align:center;color:#fff;background:#0c3a57 url(assets/walk.webp) center/cover;padding:40px 16px}
-.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c3a5700 30%,#0c3a57ee 85%)}
+.end{position:relative;min-height:440px;display:grid;place-items:center;color:#fff;background:#0c3a57 url(assets/walk.webp) center/cover;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06223acc,#0c3a57f2 70%)}
+.endg{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1100px;width:100%}
+.endg p{color:#cfe4f1;font-size:18px;max-width:46ch}.qrc{background:#fff;border-radius:26px;padding:18px;box-shadow:0 30px 60px -20px #000a;text-align:center;color:#0c2f47}
+.qrc .qr{display:block;width:clamp(220px,26vw,320px);height:auto}.qrc b{display:block;font:700 15px Alexandria;margin-top:8px}
+.steps3{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}.steps3 li{display:flex;gap:12px;align-items:center}.steps3 li span{flex:none;width:34px;height:34px;border-radius:50%;background:#f2b55a;color:#06223a;display:grid;place-items:center;font:800 15px Alexandria}
+@media(max-width:760px){.endg{grid-template-columns:1fr;justify-items:center;text-align:center}.steps3 li{justify-content:center}.endg p{margin-inline:auto}}
 .end>*{position:relative}.end h2{font-size:clamp(30px,5vw,52px)}
 .foot{background:#0a2c43;color:#b9d6e8;text-align:center;padding:26px 16px;font-size:15px}.foot b{color:#fff}.hs{color:#7fd0f5;margin-top:6px;word-spacing:10px}
 </style>
-<section class="end"><div><h2>رحلتك نحو القمة تبدأ من هنا</h2><a class="btn" href="#home" style="background:var(--gold)">عُد إلى بداية الجسر</a></div></section>
+<section class="end" id="post"><div class="endg">
+ <div>
+  <span class="tag" style="background:#ffffff1a;color:#f6c77a">المحطة الأخيرة · الاستبيان البعدي</span>
+  <h2>رحلتك نحو القمة تبدأ من هنا</h2>
+  <p>وصلت إلى الضفة الأخرى! امسح الرمز بكاميرا جوالك للإجابة عن الاستبيان البعدي واستلام شهادة حضورك.</p>
+  <ol class="steps3"><li><span>١</span>افتح كاميرا الجوال ووجّهها إلى الرمز</li><li><span>٢</span>اختر مدرستك واسمك وأجب عن الاستبيان</li><li><span>٣</span>تظهر شهادتك فوراً وتصلك على بريدك</li></ol>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="certificate.html" style="background:var(--gold)">افتح الاستبيان البعدي</a><a class="btn o" href="#home" style="color:#fff">عُد إلى بداية الجسر</a></div>
+ </div>
+ <div class="qrc"><svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="رمز QR لصفحة الاستبيان البعدي والشهادة"><rect width="41" height="41" fill="#fff"/><path fill="#0c2f47" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h3v1h-3zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h2v1h-2zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM18 6h3v1h-3zM24 6h5v1h-5zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM19 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h3v1h-3zM24 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h2v1h-2zM21 9h3v1h-3zM26 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h2v1h-2zM15 11h1v1h-1zM20 11h1v1h-1zM22 11h4v1h-4zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h2v1h-2zM17 12h2v1h-2zM21 12h3v1h-3zM26 12h2v1h-2zM30 12h5v1h-5zM6 13h3v1h-3zM13 13h1v1h-1zM17 13h2v1h-2zM20 13h5v1h-5zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h5v1h-5zM26 14h1v1h-1zM29 14h2v1h-2zM32 14h1v1h-1zM34 14h2v1h-2zM9 15h1v1h-1zM13 15h3v1h-3zM17 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM32 15h3v1h-3zM36 15h1v1h-1zM4 16h2v1h-2zM8 16h1v1h-1zM10 16h4v1h-4zM15 16h2v1h-2zM18 16h3v1h-3zM24 16h6v1h-6zM31 16h3v1h-3zM35 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM13 17h2v1h-2zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM35 17h2v1h-2zM4 18h2v1h-2zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h4v1h-4zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h3v1h-3zM33 18h3v1h-3zM4 19h1v1h-1zM7 19h3v1h-3zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h2v1h-2zM29 19h2v1h-2zM33 19h2v1h-2zM4 20h1v1h-1zM7 20h1v1h-1zM9 20h2v1h-2zM13 20h2v1h-2zM17 20h3v1h-3zM21 20h1v1h-1zM26 20h4v1h-4zM31 20h2v1h-2zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h4v1h-4zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM4 22h2v1h-2zM9 22h3v1h-3zM13 22h2v1h-2zM16 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM25 22h1v1h-1zM30 22h3v1h-3zM34 22h2v1h-2zM4 23h4v1h-4zM9 23h1v1h-1zM12 23h2v1h-2zM15 23h2v1h-2zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h5v1h-5zM31 23h5v1h-5zM5 24h1v1h-1zM7 24h5v1h-5zM15 24h1v1h-1zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h3v1h-3zM36 24h1v1h-1zM4 25h2v1h-2zM8 25h2v1h-2zM12 25h3v1h-3zM17 25h4v1h-4zM24 25h1v1h-1zM26 25h2v1h-2zM29 25h2v1h-2zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h3v1h-3zM13 26h4v1h-4zM18 26h1v1h-1zM21 26h3v1h-3zM26 26h1v1h-1zM29 26h3v1h-3zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM20 27h1v1h-1zM23 27h3v1h-3zM29 27h2v1h-2zM33 27h4v1h-4zM4 28h1v1h-1zM6 28h5v1h-5zM15 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h7v1h-7zM36 28h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h4v1h-4zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM13 30h2v1h-2zM19 30h3v1h-3zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h9v1h-9zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM20 32h1v1h-1zM24 32h3v1h-3zM28 32h6v1h-6zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h5v1h-5zM19 33h1v1h-1zM21 33h2v1h-2zM25 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h3v1h-3zM19 34h3v1h-3zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM16 35h1v1h-1zM18 35h2v1h-2zM25 35h1v1h-1zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM14 36h1v1h-1zM16 36h4v1h-4zM21 36h1v1h-1zM26 36h3v1h-3zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg><b>oboor.onrender.com</b></div>
+</div></section>
 <footer class="foot"><b>عبور من الثانوية إلى الجامعة</b><br>إعداد طلاب جامعة القصيم بالتعاون مع مركز التنمية الاجتماعية وجمعية التنمية الأهلية بعنيزة<div style="margin-top:8px"><a href="certificate.html" style="color:#f6c77a">شهادة الحضور</a> · <a href="admin.html" style="color:#9cc9e3">لوحة التحكم</a></div><div class="hs">#عبور #رؤية_السعودية_2030 #قادة_المستقبل #تأهيل_المستقبل</div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s),AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* station stepper */
+const SEC=[...document.querySelectorAll('#home,#about,#why,#triangle,#weighted,#compare,#tour,#wishes,#rules,#skills,#gpa,#advisor,#mistakes,#balance,#numbers,#post')];
+const TOPOFF=()=>($('#top')?.offsetHeight||64)+4;
+const curIdx=()=>{let i=0;SEC.forEach((s,k)=>{if(s.getBoundingClientRect().top<=TOPOFF()+40)i=k});return i};
+const go=el=>{const y=el.getBoundingClientRect().top+scrollY-TOPOFF()+4;scrollTo({top:k0(y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},k0=y=>Math.max(0,y);
+function step(d){const i=curIdx(),s=SEC[i],r=s.getBoundingClientRect(),vh=innerHeight;
+ if(d>0){const left=r.bottom-vh;if(left>60){scrollBy({top:Math.min(left,vh*.8),behavior:'smooth'});return}if(SEC[i+1])go(SEC[i+1])}
+ else{if(r.top<TOPOFF()-20){go(s);return}if(SEC[i-1])go(SEC[i-1])}}
+$('#snext').onclick=()=>step(1);$('#sprev').onclick=()=>step(-1);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable],.panel'))return;
+ if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)}
+ else if(e.key==='Home'){e.preventDefault();go(SEC[0])}else if(e.key==='End'){e.preventDefault();go(SEC[SEC.length-1])}});
+const NAMES=['البداية','عن البرنامج','أهمية التخصص','مثلث الاختيار','النسبة الموزونة','المدرسة والجامعة','جولة في الجامعة','ترتيب الرغبات','الأنظمة','المهارات','المعدل','المرشد','الأخطاء الشائعة','المسؤولية','لغة الأرقام','الاستبيان البعدي'];
+function stepUI(){const i=curIdx();$('#spos').innerHTML=AR(i+1)+' / '+AR(SEC.length)+'<small></small>';$('#spos small').textContent=NAMES[i]||'';
+ $('#sprev').disabled=i===0&&scrollY<10;$('#snext').disabled=i===SEC.length-1&&innerHeight+scrollY>=document.documentElement.scrollHeight-4}
+addEventListener('scroll',stepUI,{passive:true});addEventListener('resize',stepUI);stepUI();
 
 /* scroll walker */
 const walker=$('#walker'),bar=$('#bar'),links=[...document.querySelectorAll('#mainnav a')],top=$('#top'),dd=$('#dd'),ddb=$('#ddb'),menu=$('#menu');
