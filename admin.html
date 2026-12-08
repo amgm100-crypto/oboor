@@ -270,7 +270,7 @@ async function readNames(file){const ext=file.name.split('.').pop().toLowerCase(
  else text=await file.text();
  const skip=/^(م|الاسم|اسم الطالب|الاسم الثلاثي|الأسماء|اسماء الطلاب|أسماء الطلاب|رقم|الرقم|المدرسة|الصف|ملاحظات)$/;
  const out=[];const seen=new Set();
- text.split(/\r?\n|\t/).forEach(l=>{l=l.replace(/^[\s0-9٠-٩.\-)(:،,_*•|]+/,'').replace(/[|]+/g,' ').replace(/\s+/g,' ').trim();
+ text.split(/\r?\n|\t/).forEach(l=>{l=l.replace(/^[\s0-9٠-٩.\-)(:،,_*•|]+/,'').replace(/[\s0-9٠-٩.\-)(:،,_*•|]+$/,'').replace(/[|]+/g,' ').replace(/\s+/g,' ').trim();
   if(!l||skip.test(l)||!/[؀-ۿ]/.test(l)||l.split(' ').length<2||l.length>70)return;
   if(/^(ثانوية|ثانويه|مدرسة|مدرسه|متوسطة|ابتدائية|مدارس)\s/.test(l)||(D.settings.schools||[]).includes(l)||/(برنامج|قائمة|كشف|أسماء|اسماء)/.test(l))return;const k=l.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');if(seen.has(k))return;seen.add(k);out.push(l)});
  return out}
