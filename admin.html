@@ -100,6 +100,7 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
 </header>
 <main>
  <section class="view on" id="v-dash">
+  <div class="card adm" id="pend" style="margin-bottom:16px;border-color:var(--gold);display:none"></div>
   <div class="kpis" id="kpis"></div>
   <div class="card toggle"><div><h3 style="margin:0">الاستبيان البعدي</h3><span class="muted" id="pst">افتحه في نهاية البرنامج ليتمكن الطلاب من الإجابة واستلام شهاداتهم.</span></div>
    <label class="sw adm" title="فتح أو إغلاق الاستبيان البعدي"><input type="checkbox" id="postopen" aria-label="فتح الاستبيان البعدي"><i></i></label></div>
@@ -114,7 +115,7 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
  <section class="view" id="v-stud">
   <div class="tb">
    <input class="in" id="sq" placeholder="بحث بالاسم أو البريد" aria-label="بحث">
-   <select class="in" id="sf" style="max-width:190px" aria-label="تصفية"><option value="">الكل</option><option value="none">لم يسجّل بعد</option><option value="att">حاضر</option><option value="pre">أكمل القبلي فقط</option><option value="post">حصل على الشهادة</option><option value="nomail">لم تُرسل شهادته</option></select>
+   <select class="in" id="sf" style="max-width:190px" aria-label="تصفية"><option value="">الكل</option><option value="none">لم يسجّل بعد</option><option value="att">حاضر</option><option value="pre">أكمل القبلي فقط</option><option value="post">حصل على الشهادة</option><option value="nomail">لم تُرسل شهادته</option><option value="pend">بانتظار الموافقة</option></select>
    <span class="sp" style="flex:1"></span>
    <label class="btn adm"><input type="file" id="upf" accept=".docx,.pdf,.xlsx,.xls,.csv,.txt" hidden>رفع قائمة الأسماء</label>
    <button class="btn o adm" id="addone">+ إضافة طالب</button><button class="btn o" id="csv">تصدير Excel</button><button class="btn r adm" id="bdel" hidden>حذف المحدد</button>
@@ -200,7 +201,8 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* ---------- dashboard ---------- */
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function dash(){
- const S=D.students,n=S.length,reg=S.filter(s=>s.email).length,att=S.filter(s=>s.attended).length,pre=S.filter(s=>s.pre_at).length,post=S.filter(s=>s.post_at).length,mail=S.filter(s=>s.email_sent_at).length;
+ pend();
+ const S=D.students.filter(s=>s.approved!==false),n=S.length,reg=S.filter(s=>s.email).length,att=S.filter(s=>s.attended).length,pre=S.filter(s=>s.pre_at).length,post=S.filter(s=>s.post_at).length,mail=S.filter(s=>s.email_sent_at).length;
  const v=D.visits||{};
  $('#kpis').innerHTML=[[n,'الأسماء في القائمة'],[att,'الحضور'],[pre,'أكملوا القبلي'],[post,'أكملوا البعدي',1],[mail,'شهادات أُرسلت بالبريد'],[v.visits||0,'زيارات الموقع']].map(([x,l,h])=>`<div class="kpi${h?' hl':''}"><b>${AR(x)}</b><span>${l}</span></div>`).join('');
  $('#postopen').checked=!!D.settings.post_open;$('#pst').textContent=D.settings.post_open?'مفتوح الآن — يستطيع من أكمل القبلي الإجابة واستلام شهادته.':'مغلق — افتحه في نهاية البرنامج ليتمكن الطلاب من الإجابة واستلام شهاداتهم.';
@@ -225,9 +227,16 @@ $('#postopen').addEventListener('change',async e=>{try{await A('oboor_admin_sett
 const fmt=t=>t?new Date(t).toLocaleString('ar-SA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const ck=v=>v?`<span class="ck" title="${esc(fmt(v))}">✓</span>`:'<span class="no">—</span>';
 function filtered(){const q=$('#sq').value.trim().toLowerCase(),f=$('#sf').value;return D.students.filter(s=>(!q||s.full_name.toLowerCase().includes(q)||(s.email||'').includes(q))&&(
- !f||(f==='none'&&!s.email)||(f==='att'&&s.attended)||(f==='pre'&&s.pre_at&&!s.post_at)||(f==='post'&&s.post_at)||(f==='nomail'&&s.post_at&&!s.email_sent_at)))}
+ !f||(f==='none'&&!s.email)||(f==='att'&&s.attended)||(f==='pre'&&s.pre_at&&!s.post_at)||(f==='post'&&s.post_at)||(f==='nomail'&&s.post_at&&!s.email_sent_at)||(f==='pend'&&s.approved===false)))}
+function pend(){const P=D.students.filter(s=>s.approved===false),el=$('#pend');if(ROLE!=='admin'||!P.length){el.style.display='none';return}el.style.display='block';
+ el.innerHTML=`<h3>طلبات إضافة أسماء جديدة <span class="pill" style="background:#c08a2e22;color:var(--gold)">${AR(P.length)}</span></h3><p class="muted" style="margin:0 0 8px">طلاب لم يجدوا أسماءهم في القائمة. لا تُفتح لهم الاستبيانات إلا بعد موافقتك.</p>
+ <div class="scroll"><table><thead><tr><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الجوال</th><th>وقت الطلب</th><th></th></tr></thead><tbody>${P.map(s=>`<tr data-id="${s.id}"><td><b>${esc(s.full_name)}</b></td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td><td>${esc(fmt(s.created_at))}</td>
+ <td style="white-space:nowrap"><button class="btn s" data-ap="1">موافقة</button> <button class="btn g s" data-ap="0" style="color:var(--bad)">رفض</button></td></tr>`).join('')}</tbody></table></div>`}
+async function approve(id,ok){const s=D.students.find(x=>x.id===id);if(!ok&&!await ask('رفض الطلب',`سيُحذف طلب «${s.full_name}».`,'حذف'))return;
+ try{await A('oboor_admin_approve',{p_id:id,p_ok:ok});await reload();toast(ok?'تمت الموافقة على '+s.full_name:'رُفض الطلب')}catch(x){toast(x.message)}}
+$('#pend').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b)approve(b.closest('tr').dataset.id,b.dataset.ap==='1')});
 function studs(){const L=filtered();
- $('#st').innerHTML=L.map(s=>`<tr data-id="${s.id}"><td class="adm"><input type="checkbox" class="sel" aria-label="تحديد"></td><td><button class="nm" data-a="info">${esc(s.full_name)}</button>${notesOf(s.id).length?` <span class="pill" title="ردود">${AR(notesOf(s.id).length)} رد</span>`:''}</td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td>
+ $('#st').innerHTML=L.map(s=>`<tr data-id="${s.id}"><td class="adm"><input type="checkbox" class="sel" aria-label="تحديد"></td><td><button class="nm" data-a="info">${esc(s.full_name)}</button>${notesOf(s.id).length?` <span class="pill" title="ردود">${AR(notesOf(s.id).length)} رد</span>`:''}${s.approved===false?` <span class="pill" style="background:#c08a2e22;color:var(--gold)">بانتظار الموافقة</span>${ROLE==='admin'?` <button class="btn s" data-ap2="1">موافقة</button> <button class="btn g s" data-ap2="0" style="color:var(--bad)">رفض</button>`:''}`:''}</td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td>
  <td class="c"><label class="sw sm"><input type="checkbox" class="att" ${s.attended?'checked':''} aria-label="حاضر"><i></i></label></td><td class="c">${ck(s.pre_at)}</td><td class="c">${ck(s.post_at)}</td><td class="c">${s.cert_no?AR(s.cert_no):'<span class="no">—</span>'}</td>
  <td>${s.email_sent_at?'<span class="pill ok">أُرسلت</span>':s.email_error?`<span class="pill bad" title="${esc(s.email_error)}">تعذّر</span>`:s.post_at?'<span class="pill">لم تُرسل</span>':''}</td>
  <td><div class="menu"><button class="btn g s mb" aria-label="خيارات">⋯</button><div>
@@ -239,7 +248,7 @@ $('#all').addEventListener('change',e=>{document.querySelectorAll('.sel').forEac
 $('#st').addEventListener('change',async e=>{if(e.target.classList.contains('sel')){$('#bdel').hidden=!document.querySelector('.sel:checked');return}
  if(e.target.classList.contains('att')){const s=D.students.find(x=>x.id===e.target.closest('tr').dataset.id);try{await A('oboor_admin_attend',{p_id:s.id,p_val:e.target.checked});s.attended=e.target.checked;dash();toast('تم تحديث الحضور')}catch(x){toast(x.message)}}});
 document.addEventListener('click',e=>{const mb=e.target.closest('.mb');document.querySelectorAll('.menu.open').forEach(m=>{if(!mb||m!==mb.parentElement)m.classList.remove('open')});if(mb)mb.parentElement.classList.toggle('open')});
-$('#st').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=D.students.find(x=>x.id===b.closest('tr').dataset.id);b.closest('.menu')?.classList.remove('open');
+$('#st').addEventListener('click',async e=>{const ap=e.target.closest('[data-ap2]');if(ap)return approve(ap.closest('tr').dataset.id,ap.dataset.ap2==='1');const b=e.target.closest('[data-a]');if(!b)return;const s=D.students.find(x=>x.id===b.closest('tr').dataset.id);b.closest('.menu')?.classList.remove('open');
  const a=b.dataset.a;
  if(a==='edit')return editStudent(s);
  if(a==='info')return info(s);

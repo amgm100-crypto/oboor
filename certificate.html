@@ -83,7 +83,7 @@ input,select,textarea,button{font:inherit;font-size:16px}
 const SB='https://epojbfudszfwihotbfty.supabase.co',KEY='sb_publishable_Ihe8uZhakjjM88uzc-vMWg_Dsi_iBZ3';
 const $=s=>document.querySelector(s),app=$('#app'),AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ERR={NOT_IN_LIST:'لم نجد هذا الاسم في قائمة المشاركين، راجع منظّمي البرنامج.',EMAIL_MISMATCH:'هذا الاسم مسجّل ببريد إلكتروني آخر. استخدم البريد نفسه الذي سجّلت به أول مرة.',BAD_EMAIL:'البريد الإلكتروني غير صحيح.',NOT_ALLOWED:'انتهت جلستك، سجّل دخولك من جديد.',PRE_FIRST:'يجب إكمال الاستبيان القبلي أولاً.',POST_CLOSED:'الاستبيان البعدي لم يُفتح بعد، يُفتح في نهاية البرنامج.',ALREADY_DONE:'سبق أن أرسلت هذا الاستبيان.',INCOMPLETE:'أجب عن جميع الأسئلة المطلوبة.'};
+const ERR={NOT_IN_LIST:'لم نجد هذا الاسم في قائمة المشاركين، راجع منظّمي البرنامج.',EMAIL_MISMATCH:'هذا الاسم مسجّل ببريد إلكتروني آخر. استخدم البريد نفسه الذي سجّلت به أول مرة.',BAD_EMAIL:'البريد الإلكتروني غير صحيح.',NOT_ALLOWED:'انتهت جلستك، سجّل دخولك من جديد.',PRE_FIRST:'يجب إكمال الاستبيان القبلي أولاً.',POST_CLOSED:'الاستبيان البعدي لم يُفتح بعد، يُفتح في نهاية البرنامج.',ALREADY_DONE:'سبق أن أرسلت هذا الاستبيان.',INCOMPLETE:'أجب عن جميع الأسئلة المطلوبة.',PENDING:'طلب إضافة اسمك بانتظار موافقة مدير النظام.',NAME_EXISTS:'هذا الاسم موجود في القائمة، ارجع واختره من قائمة مدرستك.',BAD_NAME:'اكتب اسمك الثلاثي كاملاً واختر مدرستك.',TOO_MANY:'تعذّر استقبال الطلب الآن، راجع منظّمي البرنامج.'};
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const m=(d&&d.message)||'';const k=Object.keys(ERR).find(k=>m.includes(k));throw new Error(k?ERR[k]:'تعذّر الاتصال، حاول مرة أخرى.')}return d}
@@ -102,7 +102,9 @@ function showLogin(err){
   <div class="f"><label for="nm">الاسم <i>*</i></label><select id="nm" required disabled><option value="">اختر المدرسة أولاً</option></select><small id="nmh"></small></div>
   <div class="f"><label for="em">البريد الإلكتروني <i>*</i></label><input id="em" type="email" dir="ltr" required placeholder="name@example.com" autocomplete="email"><small>تصلك الشهادة على هذا البريد، وتستخدمه للدخول في نهاية البرنامج.</small></div>
   <div class="f"><label for="ph">رقم الجوال</label><input id="ph" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></div>
-  <div id="le"></div><button class="btn" style="width:100%">متابعة</button></form>`;
+  <div id="le"></div><button class="btn" style="width:100%">متابعة</button></form>
+ <div class="center" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><span style="color:var(--soft)">اسمك غير موجود في القائمة؟</span> <button type="button" class="btn o" id="req" style="min-height:40px;margin-top:6px">أضف اسمك</button></div>`;
+ $('#req').onclick=()=>showRequest($('#sc').value);
  const scs=$('#sc'),nm=$('#nm'),h=$('#nmh');
  scs.addEventListener('change',async()=>{nm.disabled=true;h.textContent='';
   if(!scs.value){nm.innerHTML='<option value="">اختر المدرسة أولاً</option>';return}
@@ -110,7 +112,7 @@ function showLogin(err){
   try{const L=await rpc('oboor_names_by_school',{p_school:scs.value})||[];
    if(!L.length){nm.innerHTML='<option value="">لا توجد أسماء لهذه المدرسة بعد</option>';h.textContent='راجع منظّمي البرنامج لإضافة اسمك.';return}
    nm.innerHTML='<option value="">— اختر اسمك —</option>'+L.map(n=>`<option>${esc(n)}</option>`).join('');nm.disabled=false;
-   h.textContent='اسمك غير موجود في القائمة؟ راجع منظّمي البرنامج.'}
+   h.textContent=''}
   catch(x){nm.innerHTML='<option value="">تعذّر تحميل الأسماء</option>';h.textContent=x.message}});
  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const le=$('#le');
   if(!scs.value||!nm.value||!$('#em').value.trim()){le.innerHTML='<div class="msg err">اختر المدرسة والاسم، واكتب البريد الإلكتروني.</div>';return}
@@ -118,6 +120,29 @@ function showLogin(err){
   try{const r=await rpc('oboor_register',{p_name:nm.value,p_school:scs.value,p_phone:$('#ph').value,p_email:$('#em').value});me=r;sess.set({id:r.id,email:r.email,name:r.name});route()}
   catch(x){le.innerHTML=`<div class="msg err">${esc(x.message)}</div>`;b.disabled=false;b.textContent='متابعة'}});
 }
+
+/* ---------- name request ---------- */
+function showRequest(school,err){
+ steps(0);const sc=(cfg.settings.schools||[]);
+ app.innerHTML=`<h2>إضافة اسم جديد</h2><p style="color:var(--soft)">اكتب بياناتك، ويصل طلبك لمدير النظام. بعد موافقته تستطيع الإجابة عن الاستبيانات واستلام شهادتك.</p>${err?`<div class="msg err">${esc(err)}</div>`:''}
+ <form id="rf2" novalidate>
+  <div class="f"><label for="rn">الاسم الثلاثي <i>*</i></label><input id="rn" required placeholder="مثال: محمد عبدالله أحمد السالم" autocomplete="name"></div>
+  <div class="f"><label for="rs">المدرسة <i>*</i></label><select id="rs" required><option value="">— اختر مدرستك —</option>${sc.map(s=>`<option ${s===school?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  <div class="f"><label for="re">البريد الإلكتروني <i>*</i></label><input id="re" type="email" dir="ltr" required placeholder="name@example.com" autocomplete="email"><small>نحتاجه لتسجيل دخولك بعد الموافقة ولإرسال الشهادة.</small></div>
+  <div class="f"><label for="rp">رقم الجوال</label><input id="rp" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+  <div id="re2"></div><button class="btn" style="width:100%">إرسال الطلب</button></form>
+ <p class="center" style="margin:14px 0 0"><button type="button" class="btn o" id="back" style="min-height:40px">العودة لاختيار اسمي من القائمة</button></p>`;
+ $('#back').onclick=()=>showLogin();
+ $('#rf2').addEventListener('submit',async e=>{e.preventDefault();const er=$('#re2');const n=$('#rn').value.trim().replace(/\s+/g,' ');
+  if(n.split(' ').length<3||!$('#rs').value||!$('#re').value.trim()){er.innerHTML='<div class="msg err">اكتب اسمك الثلاثي واختر مدرستك واكتب بريدك.</div>';return}
+  const b=e.target.querySelector('button.btn');b.disabled=true;b.textContent='جارٍ الإرسال…';
+  try{const r=await rpc('oboor_request_name',{p_name:n,p_school:$('#rs').value,p_phone:$('#rp').value,p_email:$('#re').value});me=r;sess.set({id:r.id,email:r.email,name:r.name});route()}
+  catch(x){er.innerHTML=`<div class="msg err">${esc(x.message)}</div>`;b.disabled=false;b.textContent='إرسال الطلب'}});
+}
+function showPending(){steps(0);app.innerHTML=`${whoBar()}<div class="center"><div class="big" style="color:var(--gold)">طلبك بانتظار الموافقة ⏳</div>
+ <p style="color:var(--soft);max-width:48ch;margin:10px auto 20px">أُرسل طلب إضافة اسمك إلى مدير النظام. بعد الموافقة تُفتح لك الاستبيانات مباشرة، فارجع لهذه الصفحة على الجهاز نفسه أو اختر اسمك من قائمة مدرستك.</p>
+ <button class="btn o" id="chk">تمّت الموافقة؟ تحقّق الآن</button></div>`;bindOut();
+ $('#chk').onclick=async()=>{try{me=await rpc('oboor_register',{p_name:me.name,p_school:'',p_phone:'',p_email:me.email});route()}catch(x){}}}
 
 /* ---------- survey ---------- */
 function qHtml(q,i){const req=q.required?'<i>*</i>':'';const nm=`q_${esc(q.id)}`;let body='';
@@ -179,6 +204,7 @@ const loaded={};function loadJs(src){return loaded[src]||(loaded[src]=new Promis
 async function loadCfg(){cfg=await rpc('oboor_public_config')}
 function route(justDone){
  if(!me)return showLogin();
+ if(me.approved===false)return showPending();
  if(!me.pre_done)return showSurvey('pre');
  if(!me.post_done)return cfg.settings.post_open?showSurvey('post'):showWait();
  showCert(me.id,justDone);
