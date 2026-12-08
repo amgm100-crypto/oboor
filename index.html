@@ -67,6 +67,7 @@ input,select,button{font:inherit;font-size:16px}
    <a href="#about">عن البرنامج</a>
    <div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="nav">محطات العبور <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1.5 5 5 5-5"/></svg></button>
     <div class="panel" id="nav"><a href="#why"><b>١</b>أهمية تحديد التخصص</a><a href="#triangle"><b>٢</b>مثلث الاختيار الذكي</a><a href="#weighted"><b>٣</b>النسبة الموزونة</a><a href="#compare"><b>٤</b>المدرسة والجامعة</a><a href="#wishes"><b>٥</b>ترتيب الرغبات</a><a href="#rules"><b>٦</b>الأنظمة واللوائح</a><a href="#skills"><b>٧</b>مهارات الطالب الجامعي</a><a href="#gpa"><b>٨</b>المعدل الجامعي</a><a href="#advisor"><b>٩</b>الإرشاد الأكاديمي</a><a href="#mistakes"><b>١٠</b>أخطاء السنة الأولى</a><a href="#balance"><b>١١</b>المسؤولية والأولويات</a></div></div>
+   <a href="#tour">جولة في الجامعة</a>
    <a href="#numbers">لغة الأرقام</a>
   </nav>
   <span class="now" id="now" aria-live="polite"></span>
@@ -273,6 +274,30 @@ input[type=range]{width:100%;accent-color:var(--sky);height:36px}
  </div>
 </div></section>
 
+<style>
+.tour{background:linear-gradient(180deg,var(--bg),var(--sky2))}
+.tg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(22px,4vw,56px);align-items:center}
+.vid{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#06192a;box-shadow:0 30px 60px -30px #0c3a57aa;border:1px solid var(--line)}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,#06192a00 40%,#06192acc);cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:18px 22px;color:#fff;font:700 17px Alexandria,sans-serif}
+.play{position:absolute;inset-inline-start:50%;top:50%;translate:50% -50%;width:84px;height:84px;border-radius:50%;background:#1d93d2;display:grid;place-items:center;box-shadow:0 0 0 12px #1d93d244;transition:transform .2s}
+[dir=rtl] .play{translate:50% -50%}.vid button:hover .play{transform:scale(1.08)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}.facts span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14.5px}.facts b{color:var(--sky);font-family:Alexandria}
+@media(max-width:860px){.tg{grid-template-columns:1fr}}
+</style>
+<section class="band tour" id="tour"><div class="in tg">
+ <div>
+  <span class="tag">جولة في الضفة الأخرى</span>
+  <h2>تعرّف على جامعة القصيم</h2>
+  <p class="lead">قبل أن تعبر، شاهد المكان الذي ينتظرك: كلياتها ومدنها الجامعية ومرافقها، في جولة مدتها ثلاث دقائق.</p>
+  <div class="facts"><span><b>٣٨</b> كلية</span><span><b>٣</b> مدن جامعية</span><span><b>٤٢</b> مكتبة</span><span><b>١٥</b> صالة رياضية</span></div>
+  <a class="btn o" style="color:var(--sky)" href="https://youtu.be/Fp6P-ikF-gU" target="_blank" rel="noopener">شاهد على يوتيوب</a>
+ </div>
+ <div class="vid" id="vid">
+  <img src="assets/qu-video.webp" alt="لقطة من الفيديو التعريفي لجامعة القصيم" loading="lazy">
+  <button type="button" id="vplay" aria-label="تشغيل الفيديو التعريفي لجامعة القصيم"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>الفيديو التعريفي لجامعة القصيم</span><span style="font:500 14px 'IBM Plex Sans Arabic'">٣:٠٩</span></button>
+ </div>
+</div></section>
 <style>
 .path{position:relative;margin-top:28px;display:grid;gap:16px;padding-inline-start:44px}
 .path::before{content:"";position:absolute;inset-block:10px;inset-inline-start:15px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,#8fd0f2 0 14px,transparent 14px 22px)}
@@ -508,6 +533,8 @@ $('#crs').addEventListener('input',e=>{const r=e.target.closest('.r');if(!r)retu
 $('#crs').addEventListener('click',e=>{if(e.target.classList.contains('x')){rows.splice(e.target.closest('.r').dataset.i,1);drawC()}});
 $('#add').addEventListener('click',()=>{rows.push(['مقرر جديد',3,'A']);drawC()});drawC();
 
+/* video */
+$('#vplay').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/Fp6P-ikF-gU?autoplay=1&rel=0&modestbranding=1';f.title='الفيديو التعريفي لجامعة القصيم';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#vid').replaceChildren(f)});
 /* numbers */
 const cnt=(el,to,suf='')=>{const st=performance.now(),d=1400;const f=n=>{const p=Math.min(1,(n-st)/d),e=1-Math.pow(1-p,3);el.textContent=AR(Math.round(to*e).toLocaleString('en-US'))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);cnt(e.target,+e.target.dataset.n,e.target.dataset.s||'')}}),{threshold:.4});
