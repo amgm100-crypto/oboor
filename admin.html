@@ -53,7 +53,8 @@ textarea.in{min-height:90px;resize:vertical}
 #appw{display:none}
 .top{background:#031628;color:#fff;position:sticky;top:0;z-index:10}
 .top .row{display:flex;align-items:center;gap:12px;max-width:1280px;margin:auto;padding:10px 16px}
-.top b{font:800 19px Alexandria}.top .sp{flex:1}.top a,.top button.x{color:#cfe4f1;background:none;border:0;cursor:pointer;font-size:14px;text-decoration:none;padding:6px 10px;border-radius:8px}.top a:hover,.top button.x:hover{background:#ffffff14}
+.top b{font:800 19px Alexandria}.who{font-size:13px;color:#9cc9e3;background:#ffffff12;padding:3px 10px;border-radius:99px}
+body:not(.is-admin) .adm{display:none!important}body:not(.can-note) .note-only{display:none!important}.top .sp{flex:1}.top a,.top button.x{color:#cfe4f1;background:none;border:0;cursor:pointer;font-size:14px;text-decoration:none;padding:6px 10px;border-radius:8px}.top a:hover,.top button.x:hover{background:#ffffff14}
 .tabs{display:flex;gap:4px;max-width:1280px;margin:auto;padding:0 12px;overflow-x:auto}
 .tabs button{flex:none;border:0;background:none;color:#9cc9e3;padding:10px 16px;font-weight:700;border-bottom:3px solid transparent;cursor:pointer}
 .tabs button[aria-selected=true]{color:#fff;border-color:var(--gold)}
@@ -80,6 +81,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px
 td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
 .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.tb .in{max-width:260px}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--sky2);color:var(--sky)}.pill.ok{background:#2f9e641a;color:var(--ok)}.pill.bad{background:#d4483d1a;color:var(--bad)}
+.nm{border:0;background:none;padding:0;font-weight:700;color:inherit;cursor:pointer;text-align:start}.nm:hover{color:var(--sky);text-decoration:underline}
 .menu{position:relative}.menu>div{display:none;position:absolute;inset-inline-end:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 30px -12px #0005;min-width:190px;padding:6px}
 .menu.open>div{display:block}.menu>div button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14.5px}.menu>div button:hover{background:var(--sky2)}.menu>div button.r{color:var(--bad)}
 .qe{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
@@ -93,14 +95,14 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
 </style>
 <div id="appw">
 <header class="top">
- <div class="row"><b>لوحة التحكم · عبور</b><span class="sp"></span><a href="index.html" target="_blank">الموقع</a><a href="certificate.html" target="_blank">صفحة الشهادات</a><button class="x" id="logout">خروج</button></div>
- <nav class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-v="dash">المتابعة</button><button role="tab" aria-selected="false" data-v="stud">الطلاب والأسماء</button><button role="tab" aria-selected="false" data-v="surv">الاستبيانات</button><button role="tab" aria-selected="false" data-v="set">الشهادة والإعدادات</button></nav>
+ <div class="row"><b>لوحة التحكم · عبور</b><span class="who" id="who"></span><span class="sp"></span><a href="index.html" target="_blank">الموقع</a><a href="certificate.html" target="_blank">صفحة الشهادات</a><button class="x" id="mypw">كلمة المرور</button><button class="x" id="logout">خروج</button></div>
+ <nav class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-v="dash">المتابعة</button><button role="tab" aria-selected="false" data-v="stud">الطلاب والأسماء</button><button role="tab" aria-selected="false" data-v="surv" class="adm">الاستبيانات</button><button role="tab" aria-selected="false" data-v="set" class="adm">الشهادة والإعدادات</button><button role="tab" aria-selected="false" data-v="users" class="adm">المستخدمون والصلاحيات</button></nav>
 </header>
 <main>
  <section class="view on" id="v-dash">
   <div class="kpis" id="kpis"></div>
   <div class="card toggle"><div><h3 style="margin:0">الاستبيان البعدي</h3><span class="muted" id="pst">افتحه في نهاية البرنامج ليتمكن الطلاب من الإجابة واستلام شهاداتهم.</span></div>
-   <label class="sw" title="فتح أو إغلاق الاستبيان البعدي"><input type="checkbox" id="postopen" aria-label="فتح الاستبيان البعدي"><i></i></label></div>
+   <label class="sw adm" title="فتح أو إغلاق الاستبيان البعدي"><input type="checkbox" id="postopen" aria-label="فتح الاستبيان البعدي"><i></i></label></div>
   <div class="g2">
    <div class="card"><h3>مسار العبور</h3><div class="funnel" id="funnel"></div></div>
    <div class="card"><h3>حسب المدرسة</h3><div class="scroll"><table><thead><tr><th>المدرسة</th><th>الأسماء</th><th>الحضور</th><th>القبلي</th><th>البعدي</th></tr></thead><tbody id="bysch"></tbody></table></div></div>
@@ -114,10 +116,10 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
    <input class="in" id="sq" placeholder="بحث بالاسم أو البريد" aria-label="بحث">
    <select class="in" id="sf" style="max-width:190px" aria-label="تصفية"><option value="">الكل</option><option value="none">لم يسجّل بعد</option><option value="att">حاضر</option><option value="pre">أكمل القبلي فقط</option><option value="post">حصل على الشهادة</option><option value="nomail">لم تُرسل شهادته</option></select>
    <span class="sp" style="flex:1"></span>
-   <label class="btn"><input type="file" id="upf" accept=".docx,.pdf,.xlsx,.xls,.csv,.txt" hidden>رفع قائمة الأسماء</label>
-   <button class="btn o" id="addone">+ إضافة طالب</button><button class="btn o" id="csv">تصدير Excel</button><button class="btn r" id="bdel" hidden>حذف المحدد</button>
+   <label class="btn adm"><input type="file" id="upf" accept=".docx,.pdf,.xlsx,.xls,.csv,.txt" hidden>رفع قائمة الأسماء</label>
+   <button class="btn o adm" id="addone">+ إضافة طالب</button><button class="btn o" id="csv">تصدير Excel</button><button class="btn r adm" id="bdel" hidden>حذف المحدد</button>
   </div>
-  <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th><input type="checkbox" id="all" aria-label="تحديد الكل"></th><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الجوال</th><th>حاضر</th><th>القبلي</th><th>البعدي</th><th>الشهادة</th><th>البريد</th><th></th></tr></thead><tbody id="st"></tbody></table><p class="muted" id="stc" style="margin:10px 4px"></p></div>
+  <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th class="adm"><input type="checkbox" id="all" aria-label="تحديد الكل"></th><th>الاسم</th><th>المدرسة</th><th>البريد</th><th>الجوال</th><th>حاضر</th><th>القبلي</th><th>البعدي</th><th>الشهادة</th><th>البريد</th><th></th></tr></thead><tbody id="st"></tbody></table><p class="muted" id="stc" style="margin:10px 4px"></p></div>
  </section>
 
  <section class="view" id="v-surv">
@@ -145,12 +147,18 @@ td.c{text-align:center}.ck{color:var(--ok);font-weight:800}.no{color:#b6c6d1}
    </div>
    <div>
     <div class="card"><h3>معاينة الشهادة</h3><div class="certprev"><canvas id="pcv"></canvas></div><p class="muted" style="margin:8px 0 0">معاينة باسم تجريبي. تتحدّث مع الكتابة.</p></div>
-    <div class="card" style="margin-top:16px"><h3>تغيير كلمة المرور</h3>
-     <form id="pwf" novalidate><label class="lbl" for="pw0">كلمة المرور الحالية</label><input class="in" id="pw0" type="password" autocomplete="current-password" dir="ltr">
-     <label class="lbl" for="pw1">كلمة المرور الجديدة <span class="muted">(٨ أحرف على الأقل)</span></label><input class="in" id="pw1" type="password" autocomplete="new-password" dir="ltr">
-     <button class="btn o" style="margin-top:12px">تغيير</button> <span id="pwm" style="font-weight:500"></span></form></div>
+
    </div>
   </div>
+ </section>
+
+ <section class="view" id="v-users">
+  <div class="tb"><h2 style="margin:0">المستخدمون والصلاحيات</h2><span style="flex:1"></span><button class="btn" id="uadd">+ مستخدم جديد</button></div>
+  <div class="g2" style="margin-top:0;margin-bottom:16px">
+   <div class="card"><h3>الملقون</h3><p class="muted" style="margin:0">يطّلعون على كل الطلاب والإجابات والتقارير، ويكتبون ردوداً على إجابات الطلاب، ويسجّلون الحضور ويرسلون الشهادات. لا يعدّلون الاستبيانات أو الإعدادات.</p></div>
+   <div class="card"><h3>مدراء المدارس</h3><p class="muted" style="margin:0">يرون طلاب مدرستهم فقط: الحضور، ومن أكمل الاستبيانين، ومن حصل على الشهادة ومن لم يحصل بعد، ويسجّلون الحضور.</p></div>
+  </div>
+  <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th>الاسم الظاهر</th><th>اسم المستخدم</th><th>الصلاحية</th><th>المدرسة</th><th>الحالة</th><th></th></tr></thead><tbody id="ut"></tbody></table></div>
  </section>
 </main>
 </div>
@@ -170,7 +178,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const m=(d&&d.message)||'';if(m.includes('AUTH')){logout();throw new Error('انتهت الجلسة، سجّل الدخول من جديد.')}
-  throw new Error(m.includes('BAD_LOGIN')?'اسم المستخدم أو كلمة المرور غير صحيحة.':m.includes('LOCKED')?'محاولات كثيرة خاطئة، انتظر ١٥ دقيقة.':m.includes('DUPLICATE_NAME')?'هذا الاسم موجود مسبقاً.':m.includes('WEAK')?'كلمة المرور قصيرة.':'حدث خطأ: '+m)}return d}
+  throw new Error(m.includes('BAD_LOGIN')?'اسم المستخدم أو كلمة المرور غير صحيحة.':m.includes('LOCKED')?'محاولات كثيرة خاطئة، انتظر ١٥ دقيقة.':m.includes('DUPLICATE_NAME')?'هذا الاسم موجود مسبقاً.':m.includes('WEAK')?'كلمة المرور قصيرة (٨ أحرف على الأقل).':m.includes('FORBIDDEN')?'ليست لديك صلاحية لهذا الإجراء.':m.includes('BAD_USERNAME')?'اسم المستخدم بالإنجليزية والأرقام فقط (٣ أحرف على الأقل).':m.includes('NEED_SCHOOL')?'اختر المدرسة لحساب مدير المدرسة.':m.includes('SELF')?'لا يمكن تعطيل أو حذف حسابك أو تغيير صلاحيته.':'حدث خطأ: '+m)}return d}
 const A=(fn,args)=>rpc(fn,Object.assign({p_token:T},args||{}));
 
 /* ---------- auth ---------- */
@@ -178,12 +186,16 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target
  try{T=await rpc('oboor_admin_login',{p_user:$('#lu').value,p_pass:$('#lp').value});try{sessionStorage.setItem('oboor_adm',T)}catch(x){}$('#lp').value='';await boot()}catch(x){$('#le').textContent=x.message}b.disabled=false});
 function logout(){if(T)rpc('oboor_admin_logout',{p_token:T}).catch(()=>{});T=null;try{sessionStorage.removeItem('oboor_adm')}catch(e){}$('#appw').style.display='none';$('#login').style.display='grid'}
 $('#logout').onclick=logout;
-async function boot(){D=await A('oboor_admin_data');$('#login').style.display='none';$('#appw').style.display='block';renderAll()}
+let ROLE='admin';const RN={admin:'مدير النظام',presenter:'ملقي',school:'مدير مدرسة'};
+const notesOf=id=>(D.notes||[]).filter(n=>n.student_id===id);
+async function boot(){D=await A('oboor_admin_data');ROLE=D.me.role;document.body.classList.toggle('is-admin',ROLE==='admin');document.body.classList.toggle('can-note',ROLE!=='school');
+ $('#who').textContent=(D.me.display_name||D.me.username)+' · '+(ROLE==='school'?D.me.school:RN[ROLE]);
+ $('#login').style.display='none';$('#appw').style.display='block';renderAll();if(ROLE==='admin')users()}
 async function reload(){D=await A('oboor_admin_data');renderAll()}
-function renderAll(){dash();studs();if(!draft)survEdit();settingsForm()}
+function renderAll(){dash();studs();if(ROLE==='admin'){if(!draft)survEdit();settingsForm()}}
 
 /* ---------- tabs ---------- */
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='set')prev()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='set')prev();if(b.dataset.v==='users')users()});
 
 /* ---------- dashboard ---------- */
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -215,21 +227,22 @@ const ck=v=>v?`<span class="ck" title="${esc(fmt(v))}">✓</span>`:'<span class=
 function filtered(){const q=$('#sq').value.trim().toLowerCase(),f=$('#sf').value;return D.students.filter(s=>(!q||s.full_name.toLowerCase().includes(q)||(s.email||'').includes(q))&&(
  !f||(f==='none'&&!s.email)||(f==='att'&&s.attended)||(f==='pre'&&s.pre_at&&!s.post_at)||(f==='post'&&s.post_at)||(f==='nomail'&&s.post_at&&!s.email_sent_at)))}
 function studs(){const L=filtered();
- $('#st').innerHTML=L.map(s=>`<tr data-id="${s.id}"><td><input type="checkbox" class="sel" aria-label="تحديد"></td><td><b>${esc(s.full_name)}</b></td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td>
+ $('#st').innerHTML=L.map(s=>`<tr data-id="${s.id}"><td class="adm"><input type="checkbox" class="sel" aria-label="تحديد"></td><td><button class="nm" data-a="info">${esc(s.full_name)}</button>${notesOf(s.id).length?` <span class="pill" title="ردود">${AR(notesOf(s.id).length)} رد</span>`:''}</td><td>${esc(s.school||'')}</td><td dir="ltr" style="text-align:right">${esc(s.email||'')}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'')}</td>
  <td class="c"><label class="sw sm"><input type="checkbox" class="att" ${s.attended?'checked':''} aria-label="حاضر"><i></i></label></td><td class="c">${ck(s.pre_at)}</td><td class="c">${ck(s.post_at)}</td><td class="c">${s.cert_no?AR(s.cert_no):'<span class="no">—</span>'}</td>
  <td>${s.email_sent_at?'<span class="pill ok">أُرسلت</span>':s.email_error?`<span class="pill bad" title="${esc(s.email_error)}">تعذّر</span>`:s.post_at?'<span class="pill">لم تُرسل</span>':''}</td>
  <td><div class="menu"><button class="btn g s mb" aria-label="خيارات">⋯</button><div>
-  <button data-a="edit">تعديل البيانات</button>${s.post_at?'<button data-a="view">عرض الشهادة</button><button data-a="send">إرسال الشهادة بالبريد</button>':''}
-  ${s.pre_at?'<button data-a="rpre">تصفير الاستبيانين</button>':''}${s.post_at?'<button data-a="rpost">تصفير البعدي فقط</button>':''}${s.email?'<button data-a="rmail">فك ربط البريد</button>':''}<button data-a="del" class="r">حذف الطالب</button></div></div></td></tr>`).join('')||'<tr><td colspan="11" class="muted" style="padding:20px">لا توجد أسماء. ارفع قائمة الأسماء من زر «رفع قائمة الأسماء».</td></tr>';
+  <button data-a="info">الإجابات والردود</button>${s.post_at?'<button data-a="view">عرض الشهادة</button>':''}${s.post_at&&ROLE!=='school'?'<button data-a="send">إرسال الشهادة بالبريد</button>':''}
+  ${ROLE==='admin'?`<button data-a="edit">تعديل البيانات</button>${s.pre_at?'<button data-a="rpre">تصفير الاستبيانين</button>':''}${s.post_at?'<button data-a="rpost">تصفير البعدي فقط</button>':''}${s.email?'<button data-a="rmail">فك ربط البريد</button>':''}<button data-a="del" class="r">حذف الطالب</button>`:''}</div></div></td></tr>`).join('')||'<tr><td colspan="11" class="muted" style="padding:20px">لا توجد أسماء. ارفع قائمة الأسماء من زر «رفع قائمة الأسماء».</td></tr>';
  $('#stc').textContent=`يعرض ${AR(L.length)} من ${AR(D.students.length)}`;$('#all').checked=false;$('#bdel').hidden=true}
 $('#sq').addEventListener('input',studs);$('#sf').addEventListener('change',studs);
 $('#all').addEventListener('change',e=>{document.querySelectorAll('.sel').forEach(c=>c.checked=e.target.checked);$('#bdel').hidden=!e.target.checked});
 $('#st').addEventListener('change',async e=>{if(e.target.classList.contains('sel')){$('#bdel').hidden=!document.querySelector('.sel:checked');return}
- if(e.target.classList.contains('att')){const s=D.students.find(x=>x.id===e.target.closest('tr').dataset.id);try{await A('oboor_admin_student_save',{p_id:s.id,p_name:s.full_name,p_school:s.school,p_phone:s.phone,p_email:s.email,p_attended:e.target.checked});s.attended=e.target.checked;dash();toast('تم تحديث الحضور')}catch(x){toast(x.message)}}});
+ if(e.target.classList.contains('att')){const s=D.students.find(x=>x.id===e.target.closest('tr').dataset.id);try{await A('oboor_admin_attend',{p_id:s.id,p_val:e.target.checked});s.attended=e.target.checked;dash();toast('تم تحديث الحضور')}catch(x){toast(x.message)}}});
 document.addEventListener('click',e=>{const mb=e.target.closest('.mb');document.querySelectorAll('.menu.open').forEach(m=>{if(!mb||m!==mb.parentElement)m.classList.remove('open')});if(mb)mb.parentElement.classList.toggle('open')});
-$('#st').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=D.students.find(x=>x.id===b.closest('tr').dataset.id);b.closest('.menu').classList.remove('open');
+$('#st').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=D.students.find(x=>x.id===b.closest('tr').dataset.id);b.closest('.menu')?.classList.remove('open');
  const a=b.dataset.a;
  if(a==='edit')return editStudent(s);
+ if(a==='info')return info(s);
  if(a==='view')return window.open('certificate.html?c='+s.id,'_blank');
  if(a==='send')return sendCert(s);
  const Q={rpre:['تصفير الاستبيانين',`سيُحذف استبيانا «${s.full_name}» القبلي والبعدي وشهادته، ويعيدهما من جديد.`,'pre'],rpost:['تصفير البعدي',`سيُحذف استبيان «${s.full_name}» البعدي وشهادته.`,'post'],rmail:['فك ربط البريد',`سيتمكن «${s.full_name}» من التسجيل ببريد جديد.`,'email'],del:['حذف الطالب',`سيُحذف «${s.full_name}» وكل إجاباته نهائياً.`,null]}[a];
@@ -322,7 +335,49 @@ function formSettings(){const o={};SF.forEach(([i,k])=>o[k]=$('#'+i).value.trim(
 let pt;async function prev(){await OboorCert.ready();OboorCert.draw($('#pcv'),{name:'محمد بن عبدالله المثال',cert_no:1001,issued_at:new Date().toISOString(),settings:formSettings()})}
 document.querySelectorAll('#v-set .in').forEach(i=>i.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prev,250)}));
 $('#setsave').onclick=async e=>{e.target.disabled=true;try{const o=formSettings();await A('oboor_admin_settings_save',{p_data:o});Object.assign(D.settings,o);toast('حُفظت الإعدادات')}catch(x){toast(x.message)}e.target.disabled=false};
-$('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm');try{await A('oboor_admin_password',{p_old:$('#pw0').value,p_new:$('#pw1').value});m.style.color='var(--ok)';m.textContent='تم تغيير كلمة المرور';$('#pw0').value=$('#pw1').value=''}catch(x){m.style.color='var(--bad)';m.textContent=x.message}});
+
+/* ---------- student info + replies ---------- */
+const LK={5:'موافق بشدة',4:'موافق',3:'محايد',2:'غير موافق',1:'غير موافق إطلاقاً'};
+function fmtAns(q,v){if(!v)return'<span class="no">— لم يُجب</span>';if(q.type==='likert')return esc(LK[v]||v);if(q.type==='stars')return '<span style="color:#f2b55a">'+'★'.repeat(+v)+'</span>'+'<span class="no">'+'★'.repeat(5-v)+'</span>';return esc(v)}
+function info(s){const R={};D.responses.filter(r=>r.student_id===s.id).forEach(r=>R[r.kind]=r.answers);
+ const block=k=>R[k]?`<details ${k==='post'?'open':''} style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">${esc(D.surveys[k].title)}</summary><dl style="margin:8px 0 0">${D.surveys[k].questions.map(q=>`<dt style="font-weight:700;font-size:14px;margin-top:8px">${esc(q.text)}</dt><dd style="margin:2px 0 0">${fmtAns(q,R[k][q.id])}</dd>`).join('')}</dl></details>`:`<p class="muted" style="margin-top:10px">لم يُكمل ${k==='pre'?'الاستبيان القبلي':'الاستبيان البعدي'} بعد.</p>`;
+ const notes=()=>notesOf(s.id).map(n=>`<div style="background:var(--sky2);border-radius:12px;padding:10px 12px;margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px" class="muted"><b style="color:var(--ink)">${esc(n.author_name)}</b><span>${esc(fmt(n.created_at))}${ROLE==='admin'||n.author_name===(D.me.display_name||D.me.username)?` <button class="btn g s" data-nd="${n.id}" style="min-height:24px;padding:0 6px">حذف</button>`:''}</span></div><div style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join('')||'<p class="muted">لا توجد ردود بعد.</p>';
+ modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3 style="margin:0">${esc(s.full_name)}</h3><span class="muted">${esc(s.school||'')} · ${esc(s.email||'لم يسجّل بعد')} ${s.phone?'· '+esc(s.phone):''}</span></div><button class="btn g s" data-close>إغلاق</button></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill ${s.attended?'ok':''}">${s.attended?'حاضر':'غير محضّر'}</span><span class="pill ${s.pre_at?'ok':''}">القبلي ${s.pre_at?'✓':'—'}</span><span class="pill ${s.post_at?'ok':''}">البعدي ${s.post_at?'✓':'—'}</span>${s.cert_no?`<span class="pill ok">شهادة رقم ${AR(s.cert_no)}</span>`:''}</div>
+  ${block('pre')}${block('post')}
+  <h3 style="margin-top:18px">الردود والملاحظات</h3><div id="nl">${notes()}</div>
+  <form id="nf" class="note-only" style="margin-top:10px"><textarea class="in" id="nb" placeholder="اكتب ردك على إجابات الطالب…" aria-label="الرد"></textarea><div style="text-align:left;margin-top:8px"><button class="btn">إضافة الرد</button></div></form>`);
+ const f=$('#nf');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#nb').value.trim();if(!v)return;try{await A('oboor_admin_note_add',{p_id:s.id,p_body:v});D=await A('oboor_admin_data');$('#nl').innerHTML=notes();$('#nb').value='';studs();toast('أُضيف الرد')}catch(x){toast(x.message)}};
+ $('#nl').onclick=async e=>{const b=e.target.closest('[data-nd]');if(!b)return;try{await A('oboor_admin_note_delete',{p_note:+b.dataset.nd});D=await A('oboor_admin_data');$('#nl').innerHTML=notes();studs()}catch(x){toast(x.message)}}}
+
+/* ---------- users ---------- */
+let U=[];
+async function users(){try{U=await A('oboor_admin_users')}catch(x){return}
+ $('#ut').innerHTML=U.map(u=>`<tr data-u="${esc(u.username)}"><td><b>${esc(u.display_name||'')}</b></td><td dir="ltr" style="text-align:right">${esc(u.username)}</td><td><span class="pill">${RN[u.role]}</span></td><td>${esc(u.school||'')}</td><td>${u.active?'<span class="pill ok">مفعّل</span>':'<span class="pill bad">موقوف</span>'}</td>
+  <td style="white-space:nowrap"><button class="btn g s" data-ue>تعديل</button> ${u.username!==D.me.username?'<button class="btn g s" data-ud style="color:var(--bad)">حذف</button>':''}</td></tr>`).join('')}
+function userForm(u){const nu=!u;u=u||{role:'presenter',active:true};const sc=D.settings.schools||[];
+ modal(`<h3>${nu?'مستخدم جديد':'تعديل المستخدم'}</h3><form id="uf" novalidate>
+ <label class="lbl" for="u1">الاسم الظاهر</label><input class="in" id="u1" value="${esc(u.display_name||'')}" placeholder="مثال: أ. خالد السالم">
+ <label class="lbl" for="u2">اسم المستخدم <span class="muted">(بالإنجليزية)</span></label><input class="in" id="u2" dir="ltr" value="${esc(u.username||'')}" ${nu?'':'readonly'}>
+ <label class="lbl" for="u3">الصلاحية</label><select class="in" id="u3">${Object.entries(RN).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select>
+ <div id="u4w"><label class="lbl" for="u4">المدرسة</label><select class="in" id="u4"><option value="">— اختر —</option>${sc.map(x=>`<option ${x===u.school?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+ <label class="lbl" for="u5">كلمة المرور ${nu?'':'<span class="muted">(اتركها فارغة لإبقاء الحالية)</span>'}</label><div style="display:flex;gap:6px"><input class="in" id="u5" dir="ltr" autocomplete="new-password"><button type="button" class="btn g" id="ugen">توليد</button></div>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="u6" ${u.active?'checked':''}> الحساب مفعّل</label>
+ <p id="ue" style="color:var(--bad)"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" data-close>إلغاء</button><button class="btn">حفظ</button></div></form>`);
+ const sw=()=>$('#u4w').style.display=$('#u3').value==='school'?'block':'none';$('#u3').onchange=sw;sw();
+ $('#ugen').onclick=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(11));$('#u5').value=[...r].map(x=>c[x%c.length]).join('')};
+ $('#uf').onsubmit=async e=>{e.preventDefault();const pw=$('#u5').value;try{await A('oboor_admin_user_save',{p_username:$('#u2').value,p_display:$('#u1').value,p_role:$('#u3').value,p_school:$('#u4').value,p_password:pw,p_active:$('#u6').checked});
+  close();await users();if(pw)modal(`<h3>تم الحفظ</h3><p>بيانات الدخول — انسخها وأرسلها لصاحبها:</p><pre class="in" style="direction:ltr;text-align:left;white-space:pre-wrap">${esc('https://oboor.onrender.com/admin.html\n'+$('#u2').value.toLowerCase()+'\n'+pw)}</pre><div style="text-align:left"><button class="btn" data-close>تم</button></div>`);else toast('تم الحفظ')}catch(x){$('#ue').textContent=x.message}}}
+$('#uadd').onclick=()=>userForm(null);
+$('#ut').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const u=U.find(x=>x.username===tr.dataset.u);
+ if(e.target.closest('[data-ue]'))userForm(u);
+ if(e.target.closest('[data-ud]')&&await ask('حذف المستخدم',`سيُحذف حساب «${u.display_name||u.username}» ولن يستطيع الدخول.`,'حذف')){try{await A('oboor_admin_user_delete',{p_username:u.username});users();toast('حُذف')}catch(x){toast(x.message)}}});
+
+/* ---------- my password ---------- */
+$('#mypw').onclick=()=>{modal(`<h3>تغيير كلمة المرور</h3><form id="pwf" novalidate><label class="lbl" for="pw0">كلمة المرور الحالية</label><input class="in" id="pw0" type="password" autocomplete="current-password" dir="ltr">
+ <label class="lbl" for="pw1">كلمة المرور الجديدة <span class="muted">(٨ أحرف على الأقل)</span></label><input class="in" id="pw1" type="password" autocomplete="new-password" dir="ltr">
+ <p id="pwm" style="font-weight:500"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" data-close>إغلاق</button><button class="btn">تغيير</button></div></form>`);
+ $('#pwf').onsubmit=async e=>{e.preventDefault();const m=$('#pwm');try{await A('oboor_admin_password',{p_old:$('#pw0').value,p_new:$('#pw1').value});m.style.color='var(--ok)';m.textContent='تم تغيير كلمة المرور ✓';$('#pw0').value=$('#pw1').value=''}catch(x){m.style.color='var(--bad)';m.textContent=x.message}}};
 
 if(T)boot().catch(()=>logout());
 }
