@@ -302,13 +302,12 @@ input[type=range]{width:100%;accent-color:var(--sky);height:36px}
  <div>
   <span class="tag">جولة في الضفة الأخرى</span>
   <h2>تعرّف على جامعة القصيم</h2>
-  <p class="lead">قبل أن تعبر، شاهد المكان الذي ينتظرك: كلياتها ومدنها الجامعية ومرافقها، في جولة مدتها ثلاث دقائق.</p>
-  <div class="facts"><span><b>٣٨</b> كلية</span><span><b>٣</b> مدن جامعية</span><span><b>٤٢</b> مكتبة</span><span><b>١٥</b> صالة رياضية</span></div>
-  <a class="btn o" style="color:var(--sky)" href="https://youtu.be/Fp6P-ikF-gU" target="_blank" rel="noopener">شاهد على يوتيوب</a>
+  <p class="lead">قبل أن تعبر، شاهد المكان الذي ينتظرك: رؤيتها وانتشارها وطلابها واعتماداتها، في جولة مدتها ثلاث دقائق.</p>
+  <div class="facts"><span><b>٥٨٬٢٦٧</b> طالباً وطالبة</span><span><b>١٣</b> محافظة ومدينة</span><span><b>٤٨</b> اعتماداً أكاديمياً</span><span><b>+٨٠</b> جنسية</span></div>
  </div>
  <div class="vid" id="vid">
-  <img src="assets/qu-video.webp" alt="لقطة من الفيديو التعريفي لجامعة القصيم" loading="lazy">
-  <button type="button" id="vplay" aria-label="تشغيل الفيديو التعريفي لجامعة القصيم"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>الفيديو التعريفي لجامعة القصيم</span><span style="font:500 14px 'IBM Plex Sans Arabic'">٣:٠٩</span></button>
+  <img src="assets/qu-video.webp?v=2" alt="لقطة من الفيديو التعريفي لجامعة القصيم" loading="lazy">
+  <button type="button" id="vplay" aria-label="تشغيل الفيديو التعريفي لجامعة القصيم"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>الفيديو التعريفي لجامعة القصيم</span><span style="font:500 14px 'IBM Plex Sans Arabic'">٣:١٨</span></button>
  </div>
 </div></section>
 <style>
@@ -524,7 +523,7 @@ function step(d){const i=curIdx(),s=SEC[i],r=s.getBoundingClientRect(),vh=innerH
  if(d>0){const left=r.bottom-vh;if(left>60){scrollBy({top:Math.min(left,vh*.8),behavior:'smooth'});return}if(SEC[i+1])go(SEC[i+1])}
  else{if(r.top<TOPOFF()-20){go(s);return}if(SEC[i-1])go(SEC[i-1])}}
 $('#snext').onclick=()=>step(1);$('#sprev').onclick=()=>step(-1);
-addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable],.panel'))return;
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,video,[contenteditable],.panel'))return;
  if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)}
  else if(e.key==='Home'){e.preventDefault();go(SEC[0])}else if(e.key==='End'){e.preventDefault();go(SEC[SEC.length-1])}});
 const NAMES=['البداية','عن البرنامج','أهمية التخصص','مثلث الاختيار','النسبة الموزونة','المدرسة والجامعة','جولة في الجامعة','ترتيب الرغبات','الأنظمة','المهارات','المعدل','المرشد','الأخطاء الشائعة','المسؤولية','لغة الأرقام','الاستبيان البعدي'];
@@ -578,7 +577,7 @@ $('#crs').addEventListener('click',e=>{if(e.target.classList.contains('x')){rows
 $('#add').addEventListener('click',()=>{rows.push(['مقرر جديد',3,'A']);drawC()});drawC();
 
 /* video */
-$('#vplay').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/Fp6P-ikF-gU?autoplay=1&rel=0&modestbranding=1';f.title='الفيديو التعريفي لجامعة القصيم';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#vid').replaceChildren(f)});
+$('#vplay').addEventListener('click',()=>{const v=document.createElement('video');v.src='assets/qu-video.mp4';v.poster='assets/qu-video.webp';v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label','الفيديو التعريفي لجامعة القصيم');v.style.background='#000';$('#vid').replaceChildren(v);const pr=v.play();if(pr)pr.catch(()=>{})});
 /* numbers */
 const cnt=(el,to,suf='')=>{const st=performance.now(),d=1400;const f=n=>{const p=Math.min(1,(n-st)/d),e=1-Math.pow(1-p,3);el.textContent=AR(Math.round(to*e).toLocaleString('en-US'))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);cnt(e.target,+e.target.dataset.n,e.target.dataset.s||'')}}),{threshold:.4});
