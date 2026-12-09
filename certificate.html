@@ -86,7 +86,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ERR={NOT_IN_LIST:'لم نجد هذا الاسم في قائمة المشاركين، راجع منظّمي البرنامج.',EMAIL_MISMATCH:'هذا الاسم مسجّل ببريد إلكتروني آخر. استخدم البريد نفسه الذي سجّلت به أول مرة.',BAD_EMAIL:'البريد الإلكتروني غير صحيح.',NOT_ALLOWED:'انتهت جلستك، سجّل دخولك من جديد.',PRE_FIRST:'يجب إكمال الاستبيان القبلي أولاً.',POST_CLOSED:'الاستبيان البعدي لم يُفتح بعد، يُفتح في نهاية البرنامج.',ALREADY_DONE:'سبق أن أرسلت هذا الاستبيان.',INCOMPLETE:'أجب عن جميع الأسئلة المطلوبة.',PENDING:'طلب إضافة اسمك بانتظار موافقة مدير النظام.',NAME_EXISTS:'هذا الاسم موجود في القائمة، ارجع واختره من قائمة مدرستك.',BAD_NAME:'اكتب اسمك الثلاثي كاملاً واختر مدرستك.',TOO_MANY:'تعذّر استقبال الطلب الآن، راجع منظّمي البرنامج.'};
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
- if(!r.ok){const m=(d&&d.message)||'';const k=Object.keys(ERR).find(k=>m.includes(k));throw new Error(k?ERR[k]:'تعذّر الاتصال، حاول مرة أخرى.')}return d}
+ if(!r.ok){const m=(d&&d.message)||'';const k=Object.keys(ERR).find(k=>m.includes(k));let msg=k?ERR[k]:'تعذّر الاتصال، حاول مرة أخرى.';
+  if(k==='EMAIL_MISMATCH'&&m.includes('|'))msg=`سجّلت سابقاً بالبريد ${m.split('|')[1]} — اكتب البريد نفسه لتكمل من حيث توقفت.`;
+  const er=new Error(msg);er.code=k||'NET';throw er}return d}
 const sess={get(){try{return JSON.parse(localStorage.getItem('oboor_me'))}catch(e){return null}},set(v){try{v?localStorage.setItem('oboor_me',JSON.stringify(v)):localStorage.removeItem('oboor_me')}catch(e){}}};
 let cfg=null,me=null;
 function steps(n){[...$('#steps').children].forEach((li,i)=>{li.className=i<n?'done':i===n?'on':''})}
@@ -100,7 +102,7 @@ function showLogin(err){
  <form id="lf" novalidate>
   <div class="f"><label for="sc">المدرسة <i>*</i></label><select id="sc" required><option value="">— اختر مدرستك —</option>${sc.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div>
   <div class="f"><label for="nm">الاسم <i>*</i></label><select id="nm" required disabled><option value="">اختر المدرسة أولاً</option></select><small id="nmh"></small></div>
-  <div class="f"><label for="em">البريد الإلكتروني <i>*</i></label><input id="em" type="email" dir="ltr" required placeholder="name@example.com" autocomplete="email"><small>تصلك الشهادة على هذا البريد، وتستخدمه للدخول في نهاية البرنامج.</small></div>
+  <div class="f"><label for="em">البريد الإلكتروني <i>*</i></label><input id="em" type="email" dir="ltr" required placeholder="name@example.com" autocomplete="email"><small>تصلك الشهادة على هذا البريد. <b>إذا سجّلت سابقاً فاكتب البريد نفسه</b> وستكمل من حيث توقفت.</small></div>
   <div class="f"><label for="ph">رقم الجوال</label><input id="ph" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></div>
   <div id="le"></div><button class="btn" style="width:100%">متابعة</button></form>
  <div class="center" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><span style="color:var(--soft)">اسمك غير موجود في القائمة؟</span> <button type="button" class="btn o" id="req" style="min-height:40px;margin-top:6px">أضف اسمك</button></div>`;
@@ -153,28 +155,38 @@ function qHtml(q,i){const req=q.required?'<i>*</i>':'';const nm=`q_${esc(q.id)}`
  return `<div class="q" data-id="${esc(q.id)}" data-req="${q.required?1:0}"><p>${AR(i+1)}. ${esc(q.text)} ${req}</p>${body}</div>`}
 function showSurvey(kind){
  const s=cfg[kind];steps(kind==='pre'?1:2);
- app.innerHTML=`${whoBar()}<h2>${esc(s.title)}</h2><p style="color:var(--soft)">${esc(s.intro||'')}</p><form id="sf" novalidate>${s.questions.map(qHtml).join('')}
+ const back=kind==='post'?'<div class="msg ok">أهلاً بعودتك! بياناتك واستبيانك القبلي محفوظة ✓ — بقي الاستبيان البعدي لتستلم شهادتك.</div>':'';
+ app.innerHTML=`${whoBar()}${back}<h2>${esc(s.title)}</h2><p style="color:var(--soft)">${esc(s.intro||'')}</p><form id="sf" novalidate>${s.questions.map(qHtml).join('')}
   <div id="se"></div><div class="bar"><div class="pbar"><i id="pb"></i></div><span id="pc" style="font-size:14px;color:var(--soft)"></span><button class="btn">${kind==='pre'?'إرسال الاستبيان القبلي':'إرسال واستلام الشهادة'}</button></div></form>`;
  bindOut();const f=$('#sf');
  const val=id=>{const el=f.querySelectorAll(`[name="q_${CSS.escape(id)}"]`);if(!el.length)return'';if(el[0].tagName==='TEXTAREA')return el[0].value.trim();const c=[...el].find(x=>x.checked);return c?c.value:''};
  const req=s.questions.filter(q=>q.required);
  const prog=()=>{const d=req.filter(q=>val(q.id)).length;$('#pb').style.width=(req.length?d/req.length*100:100)+'%';$('#pc').textContent=`${AR(d)} / ${AR(req.length)}`;
   f.querySelectorAll('.stars').forEach(g=>{const v=+([...g.querySelectorAll('input')].find(x=>x.checked)||{}).value||0;g.querySelectorAll('label').forEach((l,k)=>l.classList.toggle('lit',k<v))})};
- f.addEventListener('input',prog);f.addEventListener('change',e=>{e.target.closest('.q')?.classList.remove('miss');prog()});prog();
+ const DK='oboor_draft_'+me.id+'_'+kind;
+ try{const dr=JSON.parse(localStorage.getItem(DK)||'{}');let n=0;s.questions.forEach(q=>{const v=dr[q.id];if(!v)return;const el=f.querySelectorAll(`[name="q_${CSS.escape(q.id)}"]`);if(!el.length)return;
+  if(el[0].tagName==='TEXTAREA')el[0].value=v;else{const r=[...el].find(x=>x.value===v);if(r)r.checked=true}n++});
+  if(n)$('#se').innerHTML='<div class="msg info">استرجعنا إجاباتك السابقة التي لم تُرسل بعد، أكمل من حيث توقفت.</div>'}catch(e){}
+ const save=()=>{try{const o={};s.questions.forEach(q=>{const v=val(q.id);if(v)o[q.id]=v});localStorage.setItem(DK,JSON.stringify(o))}catch(e){}};
+ f.addEventListener('input',()=>{prog();save()});f.addEventListener('change',e=>{e.target.closest('.q')?.classList.remove('miss');prog();save()});prog();
  f.addEventListener('submit',async e=>{e.preventDefault();const se=$('#se');const miss=req.filter(q=>!val(q.id));
   f.querySelectorAll('.q').forEach(d=>d.classList.toggle('miss',miss.some(q=>q.id===d.dataset.id)));
   if(miss.length){se.innerHTML=`<div class="msg err">بقي ${AR(miss.length)} من الأسئلة المطلوبة.</div>`;f.querySelector('.q.miss').scrollIntoView({behavior:'smooth',block:'center'});return}
   const ans={};s.questions.forEach(q=>{const v=val(q.id);if(v)ans[q.id]=v});
   const b=f.querySelector('.bar .btn');b.disabled=true;b.textContent='جارٍ الإرسال…';
-  try{me=await rpc('oboor_submit',{p_id:me.id,p_email:me.email,p_kind:kind,p_answers:ans});route(kind==='post')}
-  catch(x){se.innerHTML=`<div class="msg err">${esc(x.message)}</div>`;b.disabled=false;b.textContent='إعادة المحاولة'}});
+  try{me=await rpc('oboor_submit',{p_id:me.id,p_email:me.email,p_kind:kind,p_answers:ans});try{localStorage.removeItem(DK)}catch(e){}route(kind==='post')}
+  catch(x){if(x.code==='ALREADY_DONE'){try{localStorage.removeItem(DK)}catch(e){}me=await rpc('oboor_register',{p_name:me.name,p_school:'',p_phone:'',p_email:me.email}).catch(()=>me);return route()}se.innerHTML=`<div class="msg err">${esc(x.message)}</div>`;b.disabled=false;b.textContent='إعادة المحاولة'}});
 }
 
 /* ---------- waiting ---------- */
+let waitT=null;
 function showWait(){steps(2);app.innerHTML=`${whoBar()}<div class="center"><div class="big">أحسنت، أكملت الاستبيان القبلي ✓</div>
- <p style="color:var(--soft);max-width:48ch;margin:10px auto 20px">استمتع بالبرنامج. في نهايته افتح هذه الصفحة من جديد على الجهاز نفسه، أو سجّل باسمك وبريدك، لتجيب عن الاستبيان البعدي وتستلم شهادتك.</p>
- <button class="btn o" id="rf">فُتح الاستبيان البعدي؟ تحقّق الآن</button></div>`;bindOut();
- $('#rf').onclick=async()=>{await loadCfg();route()}}
+ <p style="color:var(--soft);max-width:50ch;margin:10px auto 14px">بياناتك وإجاباتك محفوظة، ويمكنك إغلاق الصفحة والاستمتاع بالبرنامج. في نهايته امسح الرمز أو افتح هذه الصفحة من جديد، واختر مدرستك واسمك واكتب <b>البريد نفسه</b>، لتجيب عن الاستبيان البعدي وتستلم شهادتك.</p>
+ <div class="msg info" style="max-width:46ch;margin:0 auto 16px">إن أبقيت الصفحة مفتوحة، سيظهر لك الاستبيان البعدي هنا تلقائياً عند فتحه.</div>
+ <button class="btn o" id="rf">تحقّق الآن</button></div>`;bindOut();
+ const chk=async()=>{try{await loadCfg();if(cfg.settings.post_open){clearInterval(waitT);waitT=null;route()}}catch(e){}};
+ $('#rf').onclick=chk;clearInterval(waitT);waitT=setInterval(()=>{if(!$('#rf'))return clearInterval(waitT);if(!document.hidden)chk()},20000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#rf'))chk()})}
 
 /* ---------- certificate ---------- */
 async function showCert(id,justDone){
@@ -213,7 +225,7 @@ function route(justDone){
  const c=new URLSearchParams(location.search).get('c');
  try{await loadCfg()}catch(e){app.innerHTML='<div class="msg err">تعذّر الاتصال بالخادم. تحقق من اتصالك وحدّث الصفحة.</div>';return}
  const s=sess.get();
- if(s&&s.id&&s.email){try{me=await rpc('oboor_register',{p_name:s.name,p_school:'',p_phone:'',p_email:s.email})}catch(e){me=null;sess.set(null)}}
+ if(s&&s.id&&s.email){try{me=await rpc('oboor_register',{p_name:s.name,p_school:'',p_phone:'',p_email:s.email})}catch(e){me=null;if(e.code==='NET'){app.innerHTML='<div class="msg err">تعذّر الاتصال. تحقّق من الإنترنت ثم حدّث الصفحة، بياناتك محفوظة.</div><p class="center"><button class="btn" onclick="location.reload()">إعادة المحاولة</button></p>';return}sess.set(null)}}
  if(c&&/^[0-9a-f-]{36}$/i.test(c)&&(!me||me.id!==c))return showCert(c,false);
  route();
 })();
