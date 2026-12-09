@@ -183,8 +183,8 @@ let D=null,kind='pre',draft=null;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
- if(!r.ok){const m=(d&&d.message)||'';if(m.includes('AUTH')){logout();throw new Error('انتهت الجلسة، سجّل الدخول من جديد.')}
-  throw new Error(m.includes('BAD_LOGIN')?'اسم المستخدم أو كلمة المرور غير صحيحة.':m.includes('LOCKED')?'محاولات كثيرة خاطئة، انتظر ١٥ دقيقة.':m.includes('DUPLICATE_NAME')?'هذا الاسم موجود مسبقاً.':m.includes('WEAK')?'كلمة المرور قصيرة (٨ أحرف على الأقل).':m.includes('FORBIDDEN')?'ليست لديك صلاحية لهذا الإجراء.':m.includes('BAD_USERNAME')?'اسم المستخدم بالإنجليزية والأرقام فقط (٣ أحرف على الأقل).':m.includes('NEED_SCHOOL')?'اختر المدرسة لحساب مدير المدرسة.':m.includes('SELF')?'لا يمكن تعطيل أو حذف حسابك أو تغيير صلاحيته.':'حدث خطأ: '+m)}return d}
+ if(!r.ok){const m=(d&&d.message)||'';if(m.includes('AUTH')){logout();throw new Error('انتهت الجلسة، سجّل الدخول من جديد.')}if(m.includes('MUST_CHANGE')){logout();throw new Error('يجب تغيير كلمة المرور أولاً، سجّل الدخول من جديد.')}
+  throw new Error(m.includes('BAD_LOGIN')?'اسم المستخدم أو كلمة المرور غير صحيحة.':m.includes('LOCKED')?'محاولات كثيرة خاطئة، انتظر ١٥ دقيقة.':m.includes('DUPLICATE_NAME')?'هذا الاسم موجود مسبقاً.':m.includes('WEAK6')?'كلمة المرور المبدئية ٦ أحرف على الأقل.':m.includes('WEAK')?'كلمة المرور ضعيفة: ٨ أحرف على الأقل وتجمع بين حروف وأرقام.':m.includes('SAME_PASS')?'اختر كلمة مرور مختلفة عن الحالية.':m.includes('FORBIDDEN')?'ليست لديك صلاحية لهذا الإجراء.':m.includes('BAD_USERNAME')?'اسم المستخدم بالإنجليزية أو الأرقام فقط.':m.includes('NEED_SCHOOL')?'اختر المدرسة لحساب مدير المدرسة.':m.includes('SELF')?'لا يمكن تعطيل أو حذف حسابك أو تغيير صلاحيته.':'حدث خطأ: '+m)}return d}
 const A=(fn,args)=>rpc(fn,Object.assign({p_token:T},args||{}));
 
 /* ---------- show / hide password ---------- */
@@ -197,7 +197,7 @@ eyes(document);
 
 /* ---------- auth ---------- */
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#le').textContent='';
- try{T=await rpc('oboor_admin_login',{p_user:$('#lu').value,p_pass:$('#lp').value});try{sessionStorage.setItem('oboor_adm',T)}catch(x){}$('#lp').value='';$('#lp').type='password';await boot()}catch(x){$('#le').textContent=x.message}b.disabled=false});
+ const op=$('#lp').value;try{T=await rpc('oboor_admin_login',{p_user:$('#lu').value,p_pass:op});try{sessionStorage.setItem('oboor_adm',T)}catch(x){}$('#lp').value='';$('#lp').type='password';if(await rpc('oboor_admin_must_change',{p_token:T}))forceChange(op);else await boot()}catch(x){$('#le').textContent=x.message}b.disabled=false});
 function logout(){if(T)rpc('oboor_admin_logout',{p_token:T}).catch(()=>{});T=null;try{sessionStorage.removeItem('oboor_adm')}catch(e){}$('#appw').style.display='none';$('#login').style.display='grid'}
 $('#logout').onclick=logout;
 let ROLE='admin';const RN={admin:'مدير النظام',presenter:'ملقي',school:'مدير مدرسة'};
@@ -274,7 +274,20 @@ $('#bdel').onclick=async()=>{const ids=[...document.querySelectorAll('.sel:check
 
 /* modal helpers */
 function modal(html){$('#mbody').innerHTML=html;eyes($('#mbody'));$('#modal').classList.add('on');const f=$('#mbody').querySelector('input,textarea,select,button');if(f)f.focus()}
-function close(){$('#modal').classList.remove('on')}
+function close(){if($('#modal').classList.contains('lock'))return;$('#modal').classList.remove('on')}
+const pwStrong=p=>p.length>=8&&/[0-9]/.test(p)&&/[^0-9]/.test(p)&&!/^(.)\1+$/.test(p);
+function forceChange(old){$('#login').style.display='none';modal(`<h3>مرحباً بك 👋 غيّر كلمة المرور أولاً</h3><p class="muted">هذا أول دخول لك بكلمة المرور المبدئية. اختر كلمة مرور خاصة بك لحماية حسابك.</p><form id="fcf" novalidate>
+ <label class="lbl" for="fc1">كلمة المرور الجديدة</label><input class="in" id="fc1" type="password" autocomplete="new-password" dir="ltr">
+ <ul id="fcr" class="muted" style="margin:8px 0;padding-inline-start:20px;font-size:14px"><li data-r="len">٨ أحرف على الأقل</li><li data-r="mix">تجمع بين حروف وأرقام</li></ul>
+ <label class="lbl" for="fc2">أعد كتابتها</label><input class="in" id="fc2" type="password" autocomplete="new-password" dir="ltr">
+ <p id="fcm" style="color:var(--bad);font-weight:500"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" id="fcx">خروج</button><button class="btn">حفظ والمتابعة</button></div></form>`);
+ $('#modal').classList.add('lock');
+ const chk=()=>{const v=$('#fc1').value;const ok={len:v.length>=8,mix:/[0-9]/.test(v)&&/[^0-9]/.test(v)};document.querySelectorAll('#fcr li').forEach(li=>{li.style.color=ok[li.dataset.r]?'var(--ok)':'';li.textContent=(ok[li.dataset.r]?'✓ ':'')+li.textContent.replace(/^✓ /,'')})};$('#fc1').oninput=chk;
+ $('#fcx').onclick=()=>{$('#modal').classList.remove('lock');close();logout()};
+ $('#fcf').onsubmit=async e=>{e.preventDefault();const a=$('#fc1').value,b=$('#fc2').value,m=$('#fcm');m.textContent='';
+  if(!pwStrong(a)){m.textContent='كلمة المرور ضعيفة: ٨ أحرف على الأقل وتجمع بين حروف وأرقام.';return}
+  if(a!==b){m.textContent='كلمتا المرور غير متطابقتين.';return}
+  try{await rpc('oboor_admin_password',{p_token:T,p_old:old,p_new:a});$('#modal').classList.remove('lock');close();toast('تم تغيير كلمة المرور ✓');await boot()}catch(x){m.textContent=x.message}}}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function ask(t,m,ok){return new Promise(res=>{modal(`<h3>${esc(t)}</h3><p>${esc(m)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn g" data-close id="mn">إلغاء</button><button class="btn ${ok==='حذف'?'r':''}" id="my">${esc(ok)}</button></div>`);
@@ -386,15 +399,15 @@ function info(s){const R={};D.responses.filter(r=>r.student_id===s.id).forEach(r
 /* ---------- users ---------- */
 let U=[];
 async function users(){try{U=await A('oboor_admin_users')}catch(x){return}
- $('#ut').innerHTML=U.map(u=>`<tr data-u="${esc(u.username)}"><td><b>${esc(u.display_name||'')}</b></td><td dir="ltr" style="text-align:right">${esc(u.username)}</td><td><span class="pill">${RN[u.role]}</span></td><td>${esc(u.school||'')}</td><td>${u.active?'<span class="pill ok">مفعّل</span>':'<span class="pill bad">موقوف</span>'}</td>
+ $('#ut').innerHTML=U.map(u=>`<tr data-u="${esc(u.username)}"><td><b>${esc(u.display_name||'')}</b></td><td dir="ltr" style="text-align:right">${esc(u.username)}</td><td><span class="pill">${RN[u.role]}</span></td><td>${esc(u.school||'')}</td><td>${u.active?'<span class="pill ok">مفعّل</span>':'<span class="pill bad">موقوف</span>'}${u.must_change?' <span class="pill">لم يغيّر كلمة المرور</span>':''}</td>
   <td style="white-space:nowrap"><button class="btn g s" data-ue>تعديل</button> ${u.username!==D.me.username?'<button class="btn g s" data-ud style="color:var(--bad)">حذف</button>':''}</td></tr>`).join('')}
 function userForm(u){const nu=!u;u=u||{role:'presenter',active:true};const sc=D.settings.schools||[];
  modal(`<h3>${nu?'مستخدم جديد':'تعديل المستخدم'}</h3><form id="uf" novalidate>
  <label class="lbl" for="u1">الاسم الظاهر</label><input class="in" id="u1" value="${esc(u.display_name||'')}" placeholder="مثال: أ. خالد السالم">
- <label class="lbl" for="u2">اسم المستخدم <span class="muted">(بالإنجليزية)</span></label><input class="in" id="u2" dir="ltr" value="${esc(u.username||'')}" ${nu?'':'readonly'}>
+ <label class="lbl" for="u2">اسم المستخدم <span class="muted">(بالإنجليزية أو أرقام)</span></label><input class="in" id="u2" dir="ltr" value="${esc(u.username||'')}" ${nu?'':'readonly'}>
  <label class="lbl" for="u3">الصلاحية</label><select class="in" id="u3">${Object.entries(RN).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select>
  <div id="u4w"><label class="lbl" for="u4">المدرسة</label><select class="in" id="u4"><option value="">— اختر —</option>${sc.map(x=>`<option ${x===u.school?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
- <label class="lbl" for="u5">كلمة المرور ${nu?'':'<span class="muted">(اتركها فارغة لإبقاء الحالية)</span>'}</label><div style="display:flex;gap:6px"><input class="in" id="u5" dir="ltr" autocomplete="new-password"><button type="button" class="btn g" id="ugen">توليد</button></div>
+ <label class="lbl" for="u5">كلمة المرور المبدئية <span class="muted">(٦ أحرف على الأقل${nu?'':' — اتركها فارغة لإبقاء الحالية'}، وسيُطلب منه تغييرها عند أول دخول)</span></label><div style="display:flex;gap:6px"><input class="in" id="u5" dir="ltr" autocomplete="new-password"><button type="button" class="btn g" id="ugen">توليد</button></div>
  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="u6" ${u.active?'checked':''}> الحساب مفعّل</label>
  <p id="ue" style="color:var(--bad)"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" data-close>إلغاء</button><button class="btn">حفظ</button></div></form>`);
  const sw=()=>$('#u4w').style.display=$('#u3').value==='school'?'block':'none';$('#u3').onchange=sw;sw();
@@ -408,7 +421,7 @@ $('#ut').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!
 
 /* ---------- my password ---------- */
 $('#mypw').onclick=()=>{modal(`<h3>تغيير كلمة المرور</h3><form id="pwf" novalidate><label class="lbl" for="pw0">كلمة المرور الحالية</label><input class="in" id="pw0" type="password" autocomplete="current-password" dir="ltr">
- <label class="lbl" for="pw1">كلمة المرور الجديدة <span class="muted">(٨ أحرف على الأقل)</span></label><input class="in" id="pw1" type="password" autocomplete="new-password" dir="ltr">
+ <label class="lbl" for="pw1">كلمة المرور الجديدة <span class="muted">(٨ أحرف على الأقل، حروف وأرقام)</span></label><input class="in" id="pw1" type="password" autocomplete="new-password" dir="ltr">
  <p id="pwm" style="font-weight:500"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn g" data-close>إغلاق</button><button class="btn">تغيير</button></div></form>`);
  $('#pwf').onsubmit=async e=>{e.preventDefault();const m=$('#pwm');try{await A('oboor_admin_password',{p_old:$('#pw0').value,p_new:$('#pw1').value});m.style.color='var(--ok)';m.textContent='تم تغيير كلمة المرور ✓';$('#pw0').value=$('#pw1').value=''}catch(x){m.style.color='var(--bad)';m.textContent=x.message}}};
 
