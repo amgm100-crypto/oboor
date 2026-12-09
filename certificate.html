@@ -92,8 +92,10 @@ async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{metho
 const sess={get(){try{return JSON.parse(localStorage.getItem('oboor_me'))}catch(e){return null}},set(v){try{v?localStorage.setItem('oboor_me',JSON.stringify(v)):localStorage.removeItem('oboor_me')}catch(e){}}};
 let cfg=null,me=null;
 function steps(n){[...$('#steps').children].forEach((li,i)=>{li.className=i<n?'done':i===n?'on':''})}
-function whoBar(){return `<div class="who">مسجّل باسم <b>${esc(me.name)}</b> · ${esc(me.email)} <button type="button" id="out">لست أنت؟</button></div>`}
-function bindOut(){const b=$('#out');if(b)b.onclick=()=>{sess.set(null);me=null;showLogin()}}
+function whoBar(){return `<div class="who">هذا الجهاز مسجّل الآن باسم <b>${esc(me.name)}</b> · ${esc(me.email)} <button type="button" id="out">لست ${esc(me.name.split(' ')[0])}؟ سجّل باسمك</button></div>`}
+function switchUser(){clearInterval(waitT);waitT=null;sess.set(null);me=null;showLogin();scrollTo(0,0)}
+function bindOut(){const b=$('#out');if(b)b.onclick=switchUser;const n=$('#next');if(n)n.onclick=switchUser}
+const NEXTBTN='<div class="center" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)"><p style="color:var(--soft);margin:0 0 10px">يستخدم زميلك نفس الجوال؟</p><button type="button" class="btn" id="next">تسجيل طالب آخر على هذا الجهاز</button><p style="color:var(--soft);font-size:13.5px;margin:10px 0 0">بياناتك محفوظة، وتستطيع إكمال الاستبيان البعدي لاحقاً من أي جهاز باسمك وبريدك.</p></div>';
 
 /* ---------- login ---------- */
 function showLogin(err){
@@ -183,7 +185,7 @@ let waitT=null;
 function showWait(){steps(2);app.innerHTML=`${whoBar()}<div class="center"><div class="big">أحسنت، أكملت الاستبيان القبلي ✓</div>
  <p style="color:var(--soft);max-width:50ch;margin:10px auto 14px">بياناتك وإجاباتك محفوظة، ويمكنك إغلاق الصفحة والاستمتاع بالبرنامج. في نهايته امسح الرمز أو افتح هذه الصفحة من جديد، واختر مدرستك واسمك واكتب <b>البريد نفسه</b>، لتجيب عن الاستبيان البعدي وتستلم شهادتك.</p>
  <div class="msg info" style="max-width:46ch;margin:0 auto 16px">إن أبقيت الصفحة مفتوحة، سيظهر لك الاستبيان البعدي هنا تلقائياً عند فتحه.</div>
- <button class="btn o" id="rf">تحقّق الآن</button></div>`;bindOut();
+ <button class="btn o" id="rf">تحقّق الآن</button></div>${NEXTBTN}`;bindOut();
  const chk=async()=>{try{await loadCfg();if(cfg.settings.post_open){clearInterval(waitT);waitT=null;route()}}catch(e){}};
  $('#rf').onclick=chk;clearInterval(waitT);waitT=setInterval(()=>{if(!$('#rf'))return clearInterval(waitT);if(!document.hidden)chk()},20000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#rf'))chk()})}
@@ -196,7 +198,7 @@ async function showCert(id,justDone){
  $('#ht').textContent='شهادة '+d.name;$('#hp').textContent='رقم الشهادة '+AR(d.cert_no)+' · برنامج عبور من الثانوية إلى الجامعة';
  app.innerHTML=`${me&&me.id===id?whoBar():''}${justDone?'<div class="center"><div class="big">مبروك! صدرت شهادتك 🎓</div></div>':''}
   <div class="certbox"><canvas id="cv" aria-label="شهادة حضور ${esc(d.name)}"></canvas></div>
-  <div id="mail"></div><div class="acts"><button class="btn" id="dpdf">تحميل PDF</button><button class="btn o" id="dpng">تحميل صورة</button><a class="btn o" href="index.html">العودة للموقع</a></div>`;
+  <div id="mail"></div><div class="acts"><button class="btn" id="dpdf">تحميل PDF</button><button class="btn o" id="dpng">تحميل صورة</button><a class="btn o" href="index.html">العودة للموقع</a></div>${me&&me.id===id?NEXTBTN:''}`;
  bindOut();await OboorCert.ready(d.settings);const cv=$('#cv');OboorCert.draw(cv,d);
  const fname='شهادة-عبور-'+d.cert_no;
  const dl=(blob,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
